@@ -1,0 +1,82 @@
+{
+  "calibrator_pooling!/outputs/incidentlens_calibrator_pooling_publication_20261119/main_pooled_table.csv": {
+    "path": "outputs/incidentlens_calibrator_pooling_publication_20261119/main_pooled_table.csv",
+    "sha256": "0c7767da55402f8cd6f50a596bc71ff07b1b90339d97363d474e935089b31772"
+  },
+  "drift_ipcw!/outputs/incidentlens_drift_ipcw_publication_20261119/ipcw_final24h.csv": {
+    "path": "outputs/incidentlens_drift_ipcw_publication_20261119/ipcw_final24h.csv",
+    "sha256": "bdb81ab1e5b72871866eea35291bc42ab2f590c0676c655a689993696470d703"
+  },
+  "drift_ipcw!/outputs/incidentlens_prior_shift_20261118_v1/metrics.csv": {
+    "path": "outputs/incidentlens_prior_shift_20261118_v1/metrics.csv",
+    "sha256": "c037cba32b731972eba1f8601cecdcf57beeba59f601895d5e45f33aaf1f3084"
+  },
+  "figure_data!/experiments/figure_export/frozen/inputs/final_calendar_scores.csv": {
+    "path": "saved_inputs/figure_data/final_calendar_scores.csv",
+    "sha256": "ef5f957cc7d756047e666dd7ea78cc65ed4353e03b551d0a53db9d11b0b0bada"
+  },
+  "figure_data!/experiments/figure_export/frozen/inputs/simulation_figure_points.csv": {
+    "path": "saved_inputs/figure_data/simulation_figure_points.csv",
+    "sha256": "0ab27e708b6a25a1942795ffe294a7d5d2a923a241034ec3b4eebb9b2f4cd3d1"
+  },
+  "historical_final!/outputs/incidentlens_external_helpdesk_20261117/cohorts.csv": {
+    "path": "outputs/incidentlens_external_helpdesk_20261117/cohorts.csv",
+    "sha256": "bb567416da2520cfc0e0c28172b4cff587adb57f347fea0c85e817797eae4fad"
+  },
+  "historical_final!/outputs/incidentlens_external_helpdesk_20261117/external_helpdesk_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_external_helpdesk_20261117/external_helpdesk_h4_cases.csv.gz",
+    "sha256": "8da6deec21b84b3542311f2aafa3f1ee104d36861a43bb4636394adf8f14fc6a"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/bpic2012_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_horizon_20261117/bpic2012_h4_cases.csv.gz",
+    "sha256": "e9bb7aea403b8315d23149ba7366879e89bf1283a6080c769f3eb9050b567a30"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/bpic2013_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_horizon_20261117/bpic2013_h4_cases.csv.gz",
+    "sha256": "a14618390df3ed75fc5d5ce2e20f54fc6445c9be6ae799a318b80b48d0e36a6d"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/bpic2014_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_horizon_20261117/bpic2014_h4_cases.csv.gz",
+    "sha256": "00d7cc6f1f1235d2db5f268d5d0acaede337a81a3e8342b7837c282faceaac15"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/cohorts.csv": {
+    "path": "outputs/incidentlens_horizon_20261117/cohorts.csv",
+    "sha256": "191400ad7d54cf7ea389049a48b26dfbef3c846cdca7bd4c1ebced138cfe3548"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/helpdesk_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_horizon_20261117/helpdesk_h4_cases.csv.gz",
+    "sha256": "7202860368d65c57c0af2d2736e8f5d1d2118af5d22f7f7be943434d53881da0"
+  },
+  "historical_final!/outputs/incidentlens_horizon_20261117/uci_h4_cases.csv.gz": {
+    "path": "outputs/incidentlens_horizon_20261117/uci_h4_cases.csv.gz",
+    "sha256": "4907da3467e640587a738fb2c05f1f499760562cbe08b927834fad2f451d481a"
+  },
+  "review_refits!/outputs/incidentlens_calibration_bootstrap_20261118_v2/summary.csv": {
+    "path": "outputs/incidentlens_calibration_bootstrap_20261118_v2/summary.csv",
+    "sha256": "d801383fa4f1199277d24f048585d36bd27132a6a1dbc9c69c41160ac51b3bda"
+  },
+  "review_refits!/outputs/incidentlens_review_extension_20261118_v2/contexts.csv": {
+    "path": "outputs/incidentlens_review_extension_20261118_v2/contexts.csv",
+    "sha256": "2f4affba76cd55e95c068733700b7601f8ffd74e1f59039eee1c78ce05fc4780"
+  },
+  "review_refits!/outputs/incidentlens_review_extension_20261118_v2/metrics.csv": {
+    "path": "outputs/incidentlens_review_extension_20261118_v2/metrics.csv",
+    "sha256": "75a274fa0dc2d0af75bb46dab1c6321c2567898a5b60c619279279010de0d046"
+  },
+  "saved_scores!/experiments/calibration_checks/outputs_publication_v1/displayed_scores.csv": {
+    "path": "studies/calibration_checks/outputs_publication_v1/displayed_scores.csv",
+    "sha256": "3146646a4edb31eed51e3813ade1fc8ccdd66eb81b9d457a885712feed5c3721"
+  },
+  "saved_scores!/experiments/calibration_checks/outputs_publication_v1/plotted_reliability.csv": {
+    "path": "studies/calibration_checks/outputs_publication_v1/plotted_reliability.csv",
+    "sha256": "1bfb0eb8895e8140ef674e2bacc6f9ac9c91629dd69d22d98639c04f4e5bc227"
+  },
+  "saved_scores!/experiments/calibration_checks/outputs_saved_v2/final_logloss_long.csv": {
+    "path": "studies/calibration_checks/outputs_saved_v2/final_logloss_long.csv",
+    "sha256": "01d3591e7c49ad6f09353716cc969e0f2cf684d57062600bd43ce86d0a42e2a9"
+  },
+  "selection!/records/servicenow_explanation_20261213.json": {
+    "path": "saved_inputs/selection_explanation.json",
+    "sha256": "4b2887149e00e5e4f687ece92b1525483d931161276feabdd252e9e9a1fd332a"
+  }
+}

@@ -1,0 +1,11 @@
+# Recorded study environment: Python 3.14.3.
+numpy==2.5.1
+pandas==3.0.3
+scikit-learn==1.9.0
+scipy==1.18.0
+pyyaml==6.0.3
+matplotlib==3.11.1
+threadpoolctl==3.6.0
+pytest==9.1.1
+# Needed to rebuild the BPIC-2013 canonical CSV from XES.
+pm4py==2.7.23.3

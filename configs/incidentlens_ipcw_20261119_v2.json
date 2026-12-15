@@ -1,0 +1,52 @@
+{
+  "version": "ipcw-calibration-20261119-v2-support-boundary",
+  "status": "Exploratory controlled experiment and explicitly assumed historical-record sensitivity",
+  "base_run": "outputs/incidentlens_controlled_stream_20261117_v3",
+  "base_protocol": "configs/incidentlens_controlled_stream_20261117.json",
+  "real_run": "outputs/incidentlens_review_extension_20261118_v2",
+  "regime": "stationary_delays",
+  "censor_scenarios": [
+    "administrative_only",
+    "independent_dropout",
+    "risk_dependent_dropout",
+    "outcome_dependent_dropout",
+    "late_support_gap",
+    "horizon_support_gap"
+  ],
+  "seed_offset": 319051,
+  "dropout_long_probability": 0.25,
+  "dropout_long_days": 40,
+  "dropout_exponential_mean_hours": 96,
+  "covariate_beta": -1.2,
+  "outcome_beta": -1.2,
+  "late_support_range_horizons": [
+    1,
+    3
+  ],
+  "late_support_min_extra_seconds": 3600,
+  "horizon_support_range_horizons": [
+    0.01,
+    0.5
+  ],
+  "variants": [
+    "raw",
+    "terminal",
+    "followup",
+    "coverage_unweighted",
+    "terminal_ipcw",
+    "terminal_ipcw_normalized",
+    "horizon_ipcw",
+    "oracle_complete"
+  ],
+  "n_simulation_contexts": 960,
+  "n_real_contexts": 36,
+  "weighting": "Primary raw inverse censoring weights. Mean-one terminal-weight sensitivity also reported; no trimming/capping/tuning.",
+  "terminal_weights": "All eligible calibration arrivals fit reverse-KM censor distribution. Observed terminal rows get 1/G(T-). Requires positivity over full terminal distribution and independent censoring; finite observed weights do not prove positivity.",
+  "horizon_weights": "Verified negatives T<=h receive1/G(T-); verified survivors min(T,C)>=h receive1/G(h-). Inclusive C endpoint with terminal-first ties. C<h observations without early terminal are excluded; G(h-)=0 explicitly unsupported.",
+  "clock": "Simulation administrative C=-decision_sec-1 second, additionally capped at generated inclusive dropout end. Historical C=cutoff-decision-1nanosecond, complete-recording hypothesis only; all original eligible deadlines precede cutoff.",
+  "real_scope": "Saved original calibration-arrival scores, first recorded terminal before cutoff and original known test cases; no provider refits, no actual unknown relabeling, no historical censoring audit.",
+  "support_controls": "Late support gap permits horizon identification but not full terminal tail; horizon support gap lacks known positive horizon outcomes. Known truth diagnostics only, never estimator inputs.",
+  "calibration": "Same C1 max_iter2000 logistic sigmoid; minimum30 cases and2classes; retain nonconvergence/nonpositive-slope failures; no fallback.",
+  "evaluation": "Known-truth full-test realized/expected Brier; raw/classifiers/tests fixed within each context. Real-log tests remain original known outcomes. All arms/failures preserved.",
+  "support_diagnostic_endpoints": "Gap-scenario censor upper limits are exclusive (integer floor). Terminal at the upper limit is outside support; administrative upper bound remains inclusive."
+}

@@ -1,0 +1,7 @@
+regime,reference,paired,followup_better,followup_worse,mean_difference
+prevalence_drop,cal_terminal_observed,160,0,160,0.019028035285491546
+prevalence_drop,raw,160,40,120,0.02149704582472058
+prevalence_increase,cal_terminal_observed,160,160,0,-0.03161243881806093
+prevalence_increase,raw,160,120,40,-0.0200678361637587
+stationary_delays,cal_terminal_observed,160,152,8,-0.006956234113506886
+stationary_delays,raw,160,120,40,-0.0030947503385108906

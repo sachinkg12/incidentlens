@@ -1,0 +1,18 @@
+{
+  "version": "review-extension-v1",
+  "datasets": ["uci", "bpic2013", "bpic2014", "helpdesk", "bpic2012", "external_helpdesk"],
+  "horizons": [4,24],
+  "folds": ["f50","f60","f70"],
+  "expected_contexts": 36,
+  "recovery_rtol": 2e-13,
+  "recovery_atol": 2e-14,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 2026111807,
+  "bootstrap_universe": "Union of original observed-label calibration arrivals; one common calendar-week multiplicity vector restricted to each nested pool. Independent shared test-week draws for the joint descriptive distribution.",
+  "bootstrap_failures": "Retain all replicates and map statuses; summaries from successful pairs are conditional on both fits succeeding. No replacement of failures or independent-week claim.",
+  "reconstruction": "Reconstruct original main follow-up-trained prefix GB and encoder from preserved data/settings. Require ordered training/test identities, feature hashes, labels, encoded names, source hashes/runtime and every saved raw probability to agree before unseen-score use. These are reconstruction fits, not new independent models.",
+  "reference": "All eligible calibration arrivals with deadline strictly before original cutoff, regardless of label/follow-up evidence. EM accepts probabilities and terminal source label fraction only; no reference or future test outcomes.",
+  "naive_timer": "Hypothetical complete-recording sensitivity: positive if no recorded terminal by deadline; negative otherwise. Original known test labels/identities remain fixed. Historical unknown outcomes remain unknown in original evidence.",
+  "source_prior": "Empirical terminal calibration label fraction (Saerens-style); do not describe this as Alexandari's full recommended source-prior procedure.",
+  "stop_rule": "Any reconstruction/provenance mismatch prevents unseen-score use; preserve incomplete attempts. No tuning from test results. Retain all unsupported maps, EM failures and directions. All analyses exploratory on inspected data."
+}

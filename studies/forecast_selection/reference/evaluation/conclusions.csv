@@ -1,0 +1,13 @@
+key,dataset,horizon,status,choice,choice_status,validation_n,known_C_n,unknown_C_n,delta_brier_vs_raw,comparison_vs_raw
+uci_f70_h4,uci,4,ok,terminal_observed,calibration_selected_by_validation,728,922,0,0.003445596031071962,loss
+uci_f70_h24,uci,24,ok,terminal_observed,calibration_selected_by_validation,595,922,0,0.044821785018064414,loss
+bpic2013_f70_h4,bpic2013,4,ok,raw,raw_fallback_insufficient_validation,0,221,184,0.0,tie
+bpic2013_f70_h24,bpic2013,24,ok,raw,raw_fallback_no_valid_map,0,220,185,0.0,tie
+bpic2014_f70_h4,bpic2014,4,ok,terminal_observed,calibration_selected_by_validation,2068,2256,17,-0.05593676322130881,win
+bpic2014_f70_h24,bpic2014,24,ok,terminal_observed,calibration_selected_by_validation,1981,2252,21,-0.24764924457416704,win
+helpdesk_f70_h4,helpdesk,4,ok,horizon_witness,calibration_selected_by_validation,261,298,0,-0.02094152613605242,win
+helpdesk_f70_h24,helpdesk,24,ok,horizon_witness,calibration_selected_by_validation,261,298,0,-0.06658067701502694,win
+bpic2012_f70_h4,bpic2012,4,ok,raw,raw_selected_by_validation,437,550,0,0.0,tie
+bpic2012_f70_h24,bpic2012,24,ok,raw,raw_selected_by_validation,334,548,2,0.0,tie
+external_helpdesk_f70_h4,external_helpdesk,4,ok,terminal_observed,calibration_selected_by_validation,3507,3482,207,-0.0020295998862179935,win
+external_helpdesk_f70_h24,external_helpdesk,24,ok,terminal_observed,calibration_selected_by_validation,3486,3461,228,-0.006595300081382244,win

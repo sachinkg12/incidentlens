@@ -1,0 +1,47 @@
+{
+  "adapter": "Use only timestamped issueid/field/value/created history rows; never join final issues.csv, snapshots, appraisals, or curated utterances. Normalize status strings by strip/lower; forward-fill observed status and assignee within each case only; do not backfill. Assignee IDs occupy the canonical group field as an assignment proxy, not organizational teams. opened_at is first history observation; no synthetic report/creation records. Retain cases represented by valid history rows; report missing timestamp/field filtering.",
+  "dataset": "external_helpdesk",
+  "evaluation": "Same immutable horizon protocol: first history observation+1h, horizons4/24h, 3 disjoint arrival test blocks, common horizon guard, full/terminal/witness admission, same six feature/training arms of histogram boosting. Retain support failures. Optional fixed RF/SVM follow-up uses main witness-prefix arms.",
+  "limitations": "Change-history creation timestamps are treated as availability; ingestion delays unknown. This is a different anonymous company/source, not independently verified legal-organizational identity or model transfer.",
+  "source": {
+    "author": "Mohammad Abdellatif",
+    "doi": "10.17632/btm76zndnt.2",
+    "file": {
+      "content_details": {
+        "content_type": "text/csv",
+        "created_date": "2025-04-18T20:56:24.124Z",
+        "download_expiry_time": "2126-11-18T03:07:47.529373998Z",
+        "download_url": "https://data.mendeley.com/public-files/datasets/btm76zndnt/files/2149d418-c031-428f-a318-9b6e9382043d/file_downloaded",
+        "id": "554ea416-a89b-4623-a16a-ceacc6e1f80d",
+        "sha256_hash": "93f6d99893bac6eb755c075dc4a3c3f655cab7c6b4e2d54a3dca0b26e4b6a3c6",
+        "size": 18912269,
+        "view_url": "https://data.mendeley.com/public-files/datasets/btm76zndnt/files/2149d418-c031-428f-a318-9b6e9382043d/file_viewed"
+      },
+      "filename": "issues_change_history.csv",
+      "id": "2149d418-c031-428f-a318-9b6e9382043d",
+      "last_modified_date": "2025-04-18T20:56:24.124Z",
+      "size": 18912269,
+      "status": "COMPLETED"
+    },
+    "license": "CC BY 4.0",
+    "title": "Help Desk Tickets",
+    "url": "https://data.mendeley.com/datasets/btm76zndnt/2"
+  },
+  "source_checks": [
+    "provider SHA-256",
+    "per-row causal forward fill and future-truncation invariance",
+    "no outcome-enriched join",
+    "unknown-label coverage",
+    "source reconstruction",
+    "same model parameters, splits and endpoint evidence rules"
+  ],
+  "status": "Metadata/feature dictionary inspected before raw history acquisition; not formal preregistration. Existing five-log results already inspected.",
+  "terminal_scope": "First observed transition into a configured terminal status; resolved-under-monitoring and approved are not terminal in this endpoint. Reopening does not reset first-terminal target.",
+  "terminal_states": [
+    "resolved",
+    "closed",
+    "cancelled",
+    "rejected",
+    "done"
+  ]
+}

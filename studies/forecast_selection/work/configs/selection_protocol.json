@@ -1,0 +1,51 @@
+{
+  "base_model": "Reuse the exact saved raw probabilities from one calendar-reserved gradient-boosting model per dataset/horizon. No base classifier or feature encoder retraining, no pooling across old folds, no new inference for cases without saved raw probabilities.",
+  "calendar_run": "outputs/incidentlens_calendar_windows_20261117_v3",
+  "calibration": "Fit once using A arrivals with known outcome, deadline strictly before b1, and label_available strictly before b1. Terminal rule additionally requires first_terminal strictly before b1. Follow-up rule uses the common timing guards. Do not refit after validation.",
+  "calibrator": {
+    "C": 1,
+    "clip": 1e-06,
+    "max_iter": 2000,
+    "min_cases": 30,
+    "recipe": "refit_c1",
+    "reject_convergence_warning": true,
+    "require_both_classes": true,
+    "require_positive_slope": true
+  },
+  "candidates_in_tie_order": [
+    "raw",
+    "terminal_observed",
+    "horizon_witness"
+  ],
+  "datasets": [
+    "uci",
+    "bpic2013",
+    "bpic2014",
+    "helpdesk",
+    "bpic2012",
+    "external_helpdesk"
+  ],
+  "evaluation": "Frozen C arrivals, original source-log known outcomes only; unknown outcomes and unknown cases whose deadline exceeds the source last_record clock counted separately. Evaluate all supported fixed candidates plus the frozen selector on identical known C cases. No selection or fitting uses C labels. Fixed failed maps remain unavailable, never silently replaced with raw.",
+  "fold": "f70",
+  "horizons": [
+    4,
+    24
+  ],
+  "limitations": "Additional exploratory retrospective evidence on previously inspected historical sources. Validation labels arrive selectively and may misrepresent B; calendar/risk/outcome mixtures can change between B and C. Historical record timestamps are assumed usable, not independently authenticated. This does not establish a safe deployment policy or a guarantee that selection beats raw.",
+  "min_evaluation_cases_for_win_summary": 30,
+  "min_validation_cases": 30,
+  "partition": "Three chronological thirds of all eligible arrivals in each frozen f70 test stream, including unknown-outcome cases. Boundary timestamps at sorted positions floor(N/3) and floor(2*N/3); equal timestamps stay together. A=[start,b1), B=[b1,b2), C=[b2,original_stop). Boundaries locked without labels/losses; retrospective schedule only.",
+  "reporting": "Retain every context, unsupported map and fallback, per-stage elapsed time, weekly concentration, outcome coverage, candidate metrics, and paired C contrasts. Win/tie/loss counts are descriptive and paired horizons are not independent replications. No outcome-driven changes to this config.",
+  "reproduction_context": "New distribution reconstruction of an exploratory retrospective analysis, using unchanged saved inputs. This lock is not evidence of prospective deployment.",
+  "uncertainty": {
+    "bootstrap_replicates": 10000,
+    "interval": 0.95,
+    "limits": "Descriptive exploratory intervals only; no pooled interval or claim of independent horizons. Does not include fitting/selection uncertainty, establish stationarity, or fix missing labels.",
+    "min_occupied_weeks": 8,
+    "seed": 20261213,
+    "type": "paired resampling of C arrival calendar weeks, conditional on frozen maps and choice"
+  },
+  "unknown_outcome_bounds": "Generic full-C Brier-difference bounds: (known_n * observed_delta +/- unknown_n) / eligible_n. Unknown-case forecasts are not saved, so do not claim tighter forecast-specific bounds.",
+  "validation": "Compare supported candidates on identical B arrivals with deadline and label_available strictly before b2. Only those labels may influence selection. Unweighted mean Brier score; deterministic minimum in candidate order, exact double-precision ties, no gain threshold. Raw fallback if no valid map or fewer than 30 available validation labels. An unavailable base model has no raw fallback.",
+  "version": "calibration-selection-20261213-v1"
+}

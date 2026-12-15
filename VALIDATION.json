@@ -1,0 +1,116 @@
+{
+  "forecast_selection": {
+    "comparison": "Exact bytes after gzip decompression where needed",
+    "contexts": 12,
+    "failed_maps": 2,
+    "independent_complete_verification": "PASS",
+    "independent_prepared_verification": "PASS",
+    "numerical_csv_files_compared": 47,
+    "valid_maps": 22
+  },
+  "main_numbers": {
+    "comparison": "Byte-identical SHA-256",
+    "output_hashes": {
+      "Figure1.csv": "ced706a5756277a4b5dde8c4738ea2cde54b9bc115ca3c3b25eef38f913c4146",
+      "Figure2.csv": "9c56593050aa99b0efaa8c01135d21cd4a8149c608e36c719c960e903326079f",
+      "Figure3_A_final_calendar.csv": "3471f5aa5bd0040258d1704a4f64a0ad427a94419e0a4b3c8cd8d356811578a5",
+      "Figure3_B_simulation.csv": "1fdd20b70e1dc0cd455271dc320eef53cb73a1b6f09b077efbbbcb1f545e5aa6",
+      "Table1.csv": "e922550f372b23b413f46008cab6a982cbb0392ea54058a1569016e61dc3415e",
+      "Table2.csv": "fe1c57e124741f358935c44db023d9776ed192ddfc76e2cf1a0bf75692ab06ce",
+      "Table3_displayed_losses.csv": "183452d2c18f30a96863216667774828f175be7beae5f57c80f399e357504c4a",
+      "Table3_full_precision_losses.csv": "065718411b8c484a6de0a9b672ce72ef3915ce54b7cb155ec8e4bc21d5ea88ac",
+      "Table4.csv": "6121d7cb9f1cb415907496556d270b08f33df29a4010814fd19823a5516969c2",
+      "Table5.csv": "4322402a8924604bc554d6bfb11a29782d0ec5ce949c35aa2a7373ef27d51c8e",
+      "Table6.csv": "45d6c124af258441456cc0e90f65ee7de23e21c74f420b2ccd5d577b43c4a0db",
+      "Table7.csv": "766f5ab453d300bf8f290f373e4ca5c83995800637ce78602acd0f129fd3bd1a"
+    },
+    "reference_csv_files": 12
+  },
+  "nonlinear_independent_verification": {
+    "all_checks_passed": true,
+    "contexts": 160,
+    "contrast_rows": 960,
+    "exact_grid_coverage": true,
+    "fully_matured_identical_pool_checks": 0,
+    "generated_cases": 800000,
+    "metric_rows": 1920,
+    "observed_events": 2266494,
+    "paired_contrasts": 960,
+    "raw_score_clipped": 0,
+    "result_hashes_sha256": "683ad70d21d965e26d212b9c93cc636821f38238f2480357960a61cfbb052fbe",
+    "scope": "Known-truth mechanism/contract illustration; unconditional expected losses only on all-test population",
+    "source_and_manifest_locks_verified": true,
+    "supported_map_refits": 640,
+    "supported_metrics": 1920,
+    "verifier_sha256": "4b32462a4c6e291fa67c209d0441c96f604beecc43a4436a67cd32675db78f6b"
+  },
+  "nonlinear_summary_verification": {
+    "all_checks_passed": true,
+    "export_files": 6,
+    "factor_contrast_rows": 80,
+    "factor_metric_rows": 144,
+    "overall_contrast_rows": 10,
+    "overall_metric_rows": 18,
+    "summary_sha256": "ac2392c22533d11d2b10b0c509b3c55a08e1c0261eb991cab3b3d882b317013b"
+  },
+  "preservation": "Copied numerical arrays are unchanged. Source names and provenance paths are neutralized in the new distribution; new hashes are not historical execution locks.",
+  "saved_scores": {
+    "all_checks_passed": true,
+    "calibrator_fits": 0,
+    "classifier_fits": 0,
+    "limitations": [
+      "Ranges condition on saved forecasts, fixed calibration maps, fixed bins and known test outcomes.",
+      "Only first-observation test weeks are resampled; calibration fitting and missing labels are not resampled.",
+      "Pointwise percentiles are descriptive resampling ranges, without guaranteed or simultaneous coverage.",
+      "Empty-bin replicates are excluded from that bin's percentiles and reported; ranges condition on nonempty bins.",
+      "Sparse, thin-week and degenerate bins retain explicit flags; a zero-width range does not establish certainty.",
+      "Resampling test weeks does not cure the two-week calibration support limitation."
+    ],
+    "reliability": {
+      "bins_per_method": 10,
+      "current_panel_only": true,
+      "degenerate_observed_occupied_bins": 2,
+      "effective_weeks": 4.172300624638027,
+      "eligible_vertical_ranges": 21,
+      "empty_bins": 4,
+      "grouped_and_direct_row_expansion_agree": true,
+      "known_test_n": 2766,
+      "maximum_week_fraction": 0.351409978308026,
+      "methods": 3,
+      "minimum_occupied_bin_finite_resamples": 650,
+      "occupied_bins": 26,
+      "occupied_weeks": 38,
+      "original_bins": 30,
+      "resamples": 1000,
+      "sparse_occupied_bins": 5,
+      "thin_occupied_bins": 1,
+      "zero_success_bins": 4,
+      "zero_success_occupied_bins": 0
+    },
+    "score_table": {
+      "contexts": 12,
+      "evaluation_clipping": 2.220446049250313e-16,
+      "identical_saved_cohorts_verified": true,
+      "method_rows": 48,
+      "original_displayed_brier_auroc_verified": true,
+      "saved_logloss_independently_recomputed": true,
+      "sigmoid_input_clipping": 1e-06,
+      "statuses": {
+        "insufficient_calibration_support": 3,
+        "nonpositive_calibration_slope": 1,
+        "ok": 42,
+        "source_map_insufficient_calibration_support": 2
+      },
+      "supported": 42,
+      "unsupported": 6
+    }
+  },
+  "scope": "Verification of this distribution and reconstructions from saved scores/synthetic streams. No full provider-data or external forecasting rerun.",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 482,
+    "skip_scope": "Missing provider inputs and optional classifier extension; install requirements-optional.txt for that extension.",
+    "skipped": 14
+  }
+}

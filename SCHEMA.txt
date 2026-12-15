@@ -1,0 +1,33 @@
+Saved-data conventions
+
+One row in *_h4_cases.csv.gz or *_h24_cases.csv.gz represents one case at a
+decision time one hour after its first observation in the source records.
+The deadline is respectively four or 24 hours AFTER that decision time.
+For example, first record 09:00, decision 10:00, four-hour deadline 14:00.
+This does not require a source update exactly at the decision time.
+
+incident_id: source case identifier. first_observed_at: first exported record.
+decision_at: frozen prediction time. deadline_at: prediction time plus horizon.
+first_terminal_at: completion time under the dataset's specified state mapping.
+For incident logs, the first recorded resolved or closed transition is used.
+The exact adapter/state mappings for each dataset are in source/configurations.
+last_record_at: final exported event for that case, not our first receipt time.
+label_available_at: earliest record establishing the deadline outcome under
+the stated recording assumptions. eligible: eligible at the decision time.
+y: 1 means incomplete at the deadline; 0 means completed by it; blank means
+the exported evidence does not establish the outcome. Blank is not a negative.
+
+Prediction CSVs retain incident_id, y and raw/calibrated probabilities. Some
+use p/p_cal_* and others raw/terminal/witness; the verification code specifies
+their exact mapping. witness means a follow-up record; terminal_observed is
+terminal selection; trace_complete additionally requires the whole exported
+trace to precede cutoff. These stable code identifiers are not new methods.
+
+All fitting-pool timing guards are strict: deadline and evidence must be before
+the cutoff, with additional terminal/last-record restrictions for those pools.
+An unsupported calibration map has an explicit status and no probability
+column. Do not replace failed maps with raw when summarizing method results.
+
+Synthetic streams contain x, p_true, p_raw, y_true, generated timing/retention
+variables and observed records. Expected Brier is evaluated on all generated
+test cases; outcome-dependent observed subsets do not receive that diagnostic.

@@ -1,0 +1,17 @@
+dataset:
+  name: abdellatif_helpdesk_change_history
+  path: data/multi/external_helpdesk/canonical.csv
+  missing_sentinels: ['', nan]
+  datetime_format: '%Y-%m-%d %H:%M:%S.%f'
+  column_mapping:
+    incident_id: number
+    incident_state: incident_state
+    assignment_group: assignment_group
+    opened_at: opened_at
+    sys_updated_at: sys_updated_at
+    sys_mod_count: sys_mod_count
+analysis:
+  terminal_states: [resolved, closed, cancelled, rejected, done]
+features:
+  rare_level_min_count: 50
+  high_cardinality_columns: [assignment_group]

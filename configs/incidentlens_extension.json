@@ -1,0 +1,93 @@
+{
+  "version": "extension-v1",
+  "datasets": [
+    "uci",
+    "bpic2014"
+  ],
+  "seed": 42,
+  "baseline_archive_sha256": "aa95e20a6646b4c2e38c7ed9626d11fcd6f1ef9bdea372a4a271af05583e39d3",
+  "baseline_pdf_sha256": "153c61f86b4ddb84d1b30969c465ffcf2a4b827512f4437f52b27df9a94e21d4",
+  "primary_task": "event5 strictly unresolved before train-q75 duration threshold; same population as corrected v2",
+  "secondary_task": "remaining resolution >4 hours at 1,4,8 hours after first observed record; complete-case retrospective eligibility",
+  "selection": "train opened before50% cutoff and outcomes mature before50%; select on50-60% opening block, labels mature before70%; freeze choice before reading new test predictions",
+  "final_fit": "opened before70% cutoff; labels and last recorded updates mature before70%; same final training population as v2",
+  "calibration": "70-80% opening block; all labels and last updates mature strictly before80% test start; sigmoid with no class weighting",
+  "test": "opened at or after80% boundary; already inspected source test population, exploratory extension not independent confirmation",
+  "policies": [
+    "elapsed",
+    "static_plus_elapsed",
+    "dynamic",
+    "timing"
+  ],
+  "model_candidates": {
+    "gb": [
+      {
+        "max_iter": 200,
+        "max_depth": 2,
+        "l2_regularization": 1
+      },
+      {
+        "max_iter": 200,
+        "max_depth": 4,
+        "l2_regularization": 1
+      },
+      {
+        "max_iter": 200,
+        "max_depth": 4,
+        "l2_regularization": 10
+      }
+    ],
+    "catboost": [
+      {
+        "iterations": 200,
+        "depth": 4,
+        "l2_leaf_reg": 3
+      },
+      {
+        "iterations": 200,
+        "depth": 6,
+        "l2_leaf_reg": 3
+      },
+      {
+        "iterations": 200,
+        "depth": 4,
+        "l2_leaf_reg": 10
+      }
+    ]
+  },
+  "model_shared": "learning_rate=.05; balanced training class weights; no test-based early stopping; CPU1; CatBoost native categories, has_time=True, training sorted by decision timestamp",
+  "timing_features": [
+    "last_update_age_hours",
+    "last_gap_hours",
+    "mean_gap_hours",
+    "max_gap_hours",
+    "time_in_current_state_hours",
+    "time_in_current_group_hours"
+  ],
+  "budgets": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "decision_evaluation": "offline equal-count retrospective review diagnostics within opening-week groups; no live staffing/capacity or intervention-effect claim; group inventory known retrospectively",
+  "comparators": [
+    "oldest_first",
+    "random_expected",
+    "elapsed",
+    "static_plus_elapsed"
+  ],
+  "uncertainty": "1000 paired opening-week cluster bootstrap for AUROC/AP and review-capture differences; report group counts; limited-cluster sensitivity only",
+  "exclusions": "no workload, arrivals, outcome features, knowledge, notify, unverified BPIC14 case descriptors no unverifiable censoring imputation",
+  "gates": [
+    "future event invariance",
+    "outcome field invariance",
+    "unknown gap transitions",
+    "strict resolution and availability",
+    "mature train/selection/calibration labels",
+    "disjoint incident partitions",
+    "untouched baseline hashes",
+    "cache/provenance",
+    "recomputed metrics/policy counts",
+    "label permutation negative control"
+  ]
+}

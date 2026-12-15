@@ -1,0 +1,20 @@
+{
+  "version": "calendar-reservation-v1",
+  "status": "Exploratory sensitivity on inspected historical sources; not independent confirmation or a causal recency experiment",
+  "datasets": ["uci", "bpic2013", "bpic2014", "helpdesk", "bpic2012", "external_helpdesk"],
+  "horizons": [4, 24],
+  "folds": ["f50", "f60", "f70"],
+  "windows_days": [7, 14, 28],
+  "reservation_days": 28,
+  "rules": ["trace_complete", "terminal_observed", "horizon_witness"],
+  "model": {"max_iter": 200, "max_depth": 4, "learning_rate": 0.05, "l2_regularization": 1, "early_stopping": false, "class_weight": null, "random_state": 42},
+  "feature_policy": "dynamic/prefix; original snapshot and training-only encoder, no target encoding",
+  "training": "First observation strictly before original test start minus 28 days; eligible and known, deadline<new training cutoff AND label_available<new training cutoff, witness admission",
+  "calibration": "Arrivals in [original test start minus W days, original test start); common eligible/known/deadline<test start/label_available<test start guard plus original rule; no sampling or tuning",
+  "test": "Exact original context IDs/order/y; original test start and stop unchanged; unknown labels remain excluded and counted",
+  "fitting": "36 context opportunities, at most one encoder and GB model per context; require >=30 training cases and both classes; no fallback. One classifier shared by all 9 window/rule maps.",
+  "calibrator": {"C": 1, "max_iter": 2000, "min_cases": 30, "clip": 0.000001, "both_classes": true, "positive_slope": true, "convergence_warning": "reject explicitly without fallback"},
+  "baseline": "Raw probabilities when classifier supported; training-prevalence constant if training pool nonempty even when classifier unsupported",
+  "uncertainty": "All blocks/windows and failures retained; no new significance claim; weekly concentration is descriptive",
+  "preservation_roots": ["outputs/incidentlens_horizon_20261117", "outputs/incidentlens_robustness_20261117", "outputs/incidentlens_external_helpdesk_20261117", "outputs/incidentlens_external_robustness_20261117", "outputs/incidentlens_strengthening_20261117", "outputs/incidentlens_calibration_controls_20261117_v3"]
+}

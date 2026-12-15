@@ -1,0 +1,170 @@
+{
+  "input_sha256": {
+    "outputs/incidentlens_external_helpdesk_20261117/external_helpdesk_h24_cases.csv.gz": "dd533054fa15eadb840f2a2a4414a31699eed0f615ea44fd70e222b187b75f46",
+    "outputs/incidentlens_external_helpdesk_20261117/external_helpdesk_h4_cases.csv.gz": "8da6deec21b84b3542311f2aafa3f1ee104d36861a43bb4636394adf8f14fc6a",
+    "outputs/incidentlens_external_helpdesk_20261117/metrics.csv": "f066fd88221c13341cf1e41594e9b744644e59a585c800a1f80191af85066a7d",
+    "outputs/incidentlens_external_helpdesk_20261117/predictions/external_helpdesk_f70_h24_horizon_witness_dynamic.csv.gz": "70780d100086c5fdfc7d05a9c3d3761c5e36e9ccda2f521e8917cc22754eff0b",
+    "outputs/incidentlens_external_helpdesk_20261117/predictions/external_helpdesk_f70_h24_horizon_witness_dynamic.meta.json": "8785d997d5e391811d83d2a9971bd2fb957d5be227561cb581a6a84ca7b1fc6e",
+    "outputs/incidentlens_external_helpdesk_20261117/predictions/external_helpdesk_f70_h4_horizon_witness_dynamic.csv.gz": "5786f3c7662ee04536f5f2f69b80917b15acfff5d955800098865b4c9a8df983",
+    "outputs/incidentlens_external_helpdesk_20261117/predictions/external_helpdesk_f70_h4_horizon_witness_dynamic.meta.json": "4dfe03ba6557225d281614ac6103fc819488e1af2904198232295e70f0331e7c",
+    "outputs/incidentlens_horizon_20261117/analysis/reliability_bins.csv": "2fe90c8cb92f747f8b53dd5575339ad8a0b5a1c02ccb7cc20875ffb401a86ab6",
+    "outputs/incidentlens_horizon_20261117/bpic2012_h24_cases.csv.gz": "a82e8226d015b77bb0e7cdd66dd5cce321b1b2d01c3b37ba4bc4147fa9ff668b",
+    "outputs/incidentlens_horizon_20261117/bpic2012_h4_cases.csv.gz": "e9bb7aea403b8315d23149ba7366879e89bf1283a6080c769f3eb9050b567a30",
+    "outputs/incidentlens_horizon_20261117/bpic2013_h24_cases.csv.gz": "66ca560c018eb4bf0e3e938b2b436615dd4eef273f5092aa7b940f6c15985b34",
+    "outputs/incidentlens_horizon_20261117/bpic2013_h4_cases.csv.gz": "a14618390df3ed75fc5d5ce2e20f54fc6445c9be6ae799a318b80b48d0e36a6d",
+    "outputs/incidentlens_horizon_20261117/bpic2014_h24_cases.csv.gz": "8cc27c63daf93284003de2158b9542c3374e441109b0c23309278be29d62d20e",
+    "outputs/incidentlens_horizon_20261117/bpic2014_h4_cases.csv.gz": "00d7cc6f1f1235d2db5f268d5d0acaede337a81a3e8342b7837c282faceaac15",
+    "outputs/incidentlens_horizon_20261117/helpdesk_h24_cases.csv.gz": "23ccffd679a608e5224399131d0e3ee3b94241f767ee0cddd0e2db4af475157b",
+    "outputs/incidentlens_horizon_20261117/helpdesk_h4_cases.csv.gz": "7202860368d65c57c0af2d2736e8f5d1d2118af5d22f7f7be943434d53881da0",
+    "outputs/incidentlens_horizon_20261117/metrics.csv": "6d240429ece6c9cab0660f26e97342208f6542653b30a1cfaa42a0a3b802e7c2",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2012_f70_h24_horizon_witness_dynamic.csv.gz": "a4cff16ee3beafa9ae7fdbb3e16a9b911f198d2232503e0b9df8e5f689bf458f",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2012_f70_h24_horizon_witness_dynamic.meta.json": "057361d922a9e25ca31f59d6bec1ccbd1c96d41a4ddafcadc9c6b2adacaa2e55",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2012_f70_h4_horizon_witness_dynamic.csv.gz": "60667878810531428fdba5ee8f0b780dc39dc600c337485fdc500a3977db8195",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2012_f70_h4_horizon_witness_dynamic.meta.json": "d52799fc334b8249ced75b8c8fd330177774973e3b72fd5d28009eef0cb56bc7",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2013_f70_h24_horizon_witness_dynamic.csv.gz": "f3acae586a5785567fde15b21c5e9eeef4b890847313c8f39a65238c720eed72",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2013_f70_h24_horizon_witness_dynamic.meta.json": "240ffd0d79082a643fca48bddcb08ab587db331ab6dd818d0abe0fe21e9e5434",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2013_f70_h4_horizon_witness_dynamic.csv.gz": "1fe8548fd0ceebce340a0daa112df44c7d57fb5440ba42d54a20b3469f6acd93",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2013_f70_h4_horizon_witness_dynamic.meta.json": "c2d3f9b1db9658b44af8a51da18e2340dd501baa580e53a38640503242ae8e32",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2014_f70_h24_horizon_witness_dynamic.csv.gz": "d14a557ba7af8594f7c04306ca4c8176b9b8e98e161d4c0fd642b72c73a8be1f",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2014_f70_h24_horizon_witness_dynamic.meta.json": "8c6da0f3d95024067e47c3b7cef379c20caa18ca07afaeaa081af45a812686f2",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2014_f70_h4_horizon_witness_dynamic.csv.gz": "516361e20bab7d28fe3f2ba8443c3663718e72b0638e1f764a8f9b2bf71129c8",
+    "outputs/incidentlens_horizon_20261117/predictions/bpic2014_f70_h4_horizon_witness_dynamic.meta.json": "71d0c5de5a15adc13e2e45f1f335dfd3ef5d35e37772a51ca8389a0f6134d4bf",
+    "outputs/incidentlens_horizon_20261117/predictions/helpdesk_f70_h24_horizon_witness_dynamic.csv.gz": "c7feeebea23ac399296a3b385da1e29751eb720e0eca3fc6d4d5ceaf3c331529",
+    "outputs/incidentlens_horizon_20261117/predictions/helpdesk_f70_h24_horizon_witness_dynamic.meta.json": "796d05397b4ae421c54db067baddd8103cd9d4630d7817107d4372c975f0e64c",
+    "outputs/incidentlens_horizon_20261117/predictions/helpdesk_f70_h4_horizon_witness_dynamic.csv.gz": "deadec0e7cb96f99b47ead49548ea257fb9407f7ed49cb35816fba58be9c893a",
+    "outputs/incidentlens_horizon_20261117/predictions/helpdesk_f70_h4_horizon_witness_dynamic.meta.json": "1cda7f0679f375be22925277c0f50c89600ddc5262967d0cacebfda6a07d688b",
+    "outputs/incidentlens_horizon_20261117/predictions/uci_f70_h24_horizon_witness_dynamic.csv.gz": "5b4f7cfb12e46e9247bc0c6a5a6f64b4278e49505054e4c8cbd8c9d9dda2feb7",
+    "outputs/incidentlens_horizon_20261117/predictions/uci_f70_h24_horizon_witness_dynamic.meta.json": "b5599ff11085d01537f9f5321ed40317c588996a30083ea90efa33302d990bab",
+    "outputs/incidentlens_horizon_20261117/predictions/uci_f70_h4_horizon_witness_dynamic.csv.gz": "6e1174d40db9162487c13e6ca94357f2a2a0516c27946bc5dc9dab9605c70c1f",
+    "outputs/incidentlens_horizon_20261117/predictions/uci_f70_h4_horizon_witness_dynamic.meta.json": "6f702bed64438e8746813ab1f3c41268cc3e669b66f3229adc6d1714797b3e58",
+    "outputs/incidentlens_horizon_20261117/uci_h24_cases.csv.gz": "e8959ead818bd844918775bae32e9ade71a9ae6537b6fbf072ee5c810e141893",
+    "outputs/incidentlens_horizon_20261117/uci_h4_cases.csv.gz": "4907da3467e640587a738fb2c05f1f499760562cbe08b927834fad2f451d481a",
+    "outputs/incidentlens_prior_shift_20261118_v1/contexts.csv": "59e26fecd22772d6206d573b5f7b9940d2f7f486c8e079d3aaff525b0e6a9b4a",
+    "outputs/incidentlens_prior_shift_20261118_v1/metrics.csv": "c037cba32b731972eba1f8601cecdcf57beeba59f601895d5e45f33aaf1f3084",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2012_f70_h24.csv.gz": "b7b018d6cd5ed465c460d1945a2d20da60e8023dd5d48006ee90f9d8c63af01d",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2012_f70_h4.csv.gz": "17b22a9723b5278813f001467740c908b8c7998306a01c956b7ec141c9a3cee6",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2013_f70_h24.csv.gz": "e1e61039deb38f2b2d4cc023c8aaca3de9b14004f5fa93615c33378c370c2985",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2013_f70_h4.csv.gz": "15c37b16074a29eb1bf2299b42cc1ff6f2e499923d3f8621d94f65c5cb3f7038",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2014_f70_h24.csv.gz": "2593f6e09702e4db03077520f86675675676ae9dfac021e86d9c5420c0b02ae4",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/bpic2014_f70_h4.csv.gz": "6d225d5cb373351dcb80faf176db6660484131671cfc439c0d5be262bc03c748",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/external_helpdesk_f70_h24.csv.gz": "cd7d61dc1c0d70c7d8161c785c76313988dd47b76734e70fe37776a8b3a7abf9",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/external_helpdesk_f70_h4.csv.gz": "ac9662de4263df649695c1b8c1b38b8fb7f0b228b861f1873b0c12abf3cd0d7e",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/helpdesk_f70_h24.csv.gz": "d358e206258f221a558f0177fd8445b6cbb258605da6404422746244124d39f4",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/helpdesk_f70_h4.csv.gz": "1ed29de81aa912c77a47be8d707224825966f5f5b8227997aa6a0b0481c2f90f",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/uci_f70_h24.csv.gz": "886f0fbae18bb91488db193bfa4f0656c416750e1611fbd5d9cc481cc532a644",
+    "outputs/incidentlens_prior_shift_20261118_v1/predictions/uci_f70_h4.csv.gz": "bb540f755cfe0be56a4f86362df31981c1ec600b5aed3450d9df85dd28ff0487",
+    "outputs/incidentlens_reader_revision_20261118/reliability_bins.csv": "acaa010071ae251d429acd11e69b729b54e39764bf9ec1efbd9e234ace90d854"
+  },
+  "integrity": {
+    "inputs": "New distribution hashes checked before and after saved-score verification. These are not historical execution locks.",
+    "paper_reproduction": "Embedded numerical table snapshots are checked against their content hashes.",
+    "scope": "Scientific checks are retained; historical source provenance remains in the original private archive."
+  },
+  "output_directory": "outputs_saved_v2",
+  "paper_cohort_table_snapshot": "\\begin{tabular}{lrrrr}\n\\toprule\nLog & Full trace & Terminal & Follow-up & Test \\\\\n\\midrule\nServiceNow & 302 (58.9\\%) & 750 (70.7\\%) & 1,036 (78.8\\%) & 2,766 (80.3\\%) \\\\\nBPIC-2013 & 2 (0.0\\%) & 45 (0.0\\%) & 47 (4.3\\%) & 656 (63.9\\%) \\\\\nBPIC-2014 & 2,813 (63.5\\%) & 2,880 (63.9\\%) & 3,320 (68.6\\%) & 6,760 (67.4\\%) \\\\\nHelpdesk & 189 (89.4\\%) & 354 (87.9\\%) & 380 (88.7\\%) & 892 (98.7\\%) \\\\\nBPIC-2012 & 328 (77.7\\%) & 328 (77.7\\%) & 733 (90.0\\%) & 1,650 (91.3\\%) \\\\\nHelpdesk-2025 & 5,199 (88.7\\%) & 5,317 (88.8\\%) & 5,540 (89.3\\%) & 10,840 (88.7\\%) \\\\\n\\bottomrule\n\\end{tabular}\n",
+  "paper_reference_sha256": {
+    "horizon_cohorts.tex": "b3348f558de069ed09a8266704c0df861ecefa0d5d446576653034e075cce4c4",
+    "horizon_scores.tex": "3c531265b8a5ab3d0032042846e18f1c33ff063f04fb03347538ab6c5e025766"
+  },
+  "paper_table_snapshot": "\\begin{tabular}{lrrrrrrr}\n\\toprule\nLog & $h$ & Positive \\% & AUROC & Raw & Term. & EM & Follow-up \\\\\n\\midrule\nServiceNow & 4 & 80.3 & 0.766 & \\textbf{0.1354} & 0.1430 & 0.1396 & 0.1376 \\\\\nServiceNow & 24 & 61.8 & 0.712 & \\textbf{0.2078} & 0.2419 & 0.2093 & 0.2128 \\\\\nBPIC-2013 & 4 & 63.9 & 0.676 & \\textbf{0.2180} & -- & -- & -- \\\\\nBPIC-2013 & 24 & 50.6 & 0.630 & \\textbf{0.2481} & -- & -- & -- \\\\\nBPIC-2014 & 4 & 67.4 & 0.743 & 0.2181 & \\textbf{0.1891} & 0.1963 & 0.1948 \\\\\nBPIC-2014 & 24 & 44.3 & 0.671 & 0.3639 & \\textbf{0.2226} & 0.2306 & 0.2260 \\\\\nHelpdesk & 4 & 98.7 & 0.841 & 0.0266 & 0.0212 & \\textbf{0.0166} & 0.0204 \\\\\nHelpdesk & 24 & 97.1 & 0.695 & \\textbf{0.0821} & 0.1028 & 0.0939 & 0.0933 \\\\\nBPIC-2012 & 4 & 91.3 & 0.877 & 0.06269 & 0.07691 & \\textbf{0.06265} & 0.06276 \\\\\nBPIC-2012 & 24 & 77.7 & 0.806 & \\textbf{0.1321} & 0.1700 & 0.1337 & 0.1323 \\\\\nHelpdesk-2025 & 4 & 88.7 & 0.605 & 0.10061 & \\textbf{0.09886} & 0.09966 & 0.09892 \\\\\nHelpdesk-2025 & 24 & 77.6 & 0.591 & 0.1751 & \\textbf{0.1709} & 0.1734 & 0.1712 \\\\\n\\bottomrule\n\\end{tabular}\n",
+  "reliability": {
+    "bins": {
+      "edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "lines": "Only join adjacent original bins with n >= 30 as in existing figure; do not connect through empty bins.",
+      "membership": "[lower, upper), final bin includes p=1; identical to current figure script. Explicitly emit every method x 10 bins including empty bins.",
+      "sparse_n_threshold": 30
+    },
+    "current_figure": "Figure 2: figures/servicenow_reliability.pdf; exactly ServiceNow/uci f70 h24, 2766 known-outcome test cases. The old two-panel horizon_reliability_review figure is outside this analysis.",
+    "dataset": "uci",
+    "expected_test_n": 2766,
+    "fold": "f70",
+    "horizon": 24,
+    "methods": [
+      "raw",
+      "terminal",
+      "witness"
+    ],
+    "output": "reliability_bins.csv (30 rows, occupied/effective weeks and finite/nonempty counts), reliability_replicates.csv (30000 rows), week_draws.csv (1000 rows), test_week_membership.csv (2766 rows), test_week_summary.csv",
+    "resampling": {
+      "draws": "Sort occupied week labels; draw G week indices independently with replacement, G per replicate, row-major RNG integers(0,G,(1000,G)). Use identical draws for all methods/bins. All cases within a drawn week retain multiplicity, with original fixed predictions and fixed bin membership.",
+      "estimator": "Per replicate and bin, ratio of resampled positive sums and probability sums to resampled bin case count. This is case-weighted after week resampling, not an unweighted mean of week means.",
+      "fixed": "Classifier, sigmoid maps, EM corrections, bin edges and test membership are fixed. Only test first-observation weeks resampled; does not address two-week calibration support or prove representativeness/independence of calendar weeks.",
+      "quantile_method": "numpy quantile method=linear. Pointwise percentiles separately for observed positive fraction and mean predicted probability. No simultaneous coverage, no calibration-fit uncertainty.",
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "replicates": 1000,
+      "rng": "numpy.random.default_rng",
+      "seed": 8401,
+      "unit": "Test incident first_observed_at calendar week, pandas dt.to_period(W), Monday through Sunday. No deadline, outcome-available or event-update weeks. Use exactly the known-outcome test cohort; no unknown cases."
+    },
+    "support_policy": {
+      "degenerate": "Flag observed/predicted percentile equality and all-zero/all-one outcomes. A zero-width empirical range does not establish certainty.",
+      "display_eligibility": "Predefined recommendation: draw vertical observed-positive-fraction whiskers at the original bin mean probability only if original n >=30, >=2 occupied weeks, >=950/1000 finite nonempty replicates and nondegenerate observed-fraction percentiles. Retain numeric ranges/status for all other occupied bins. If an eligible bin has only two occupied weeks or effective weeks <2, flag thin_week_support explicitly in caption/support data; numerical precision must not imply strong support.",
+      "empty_original_bin": "n=0, no original point or range; explicit empty_original_bin status.",
+      "empty_resample_bin": "Count as failed bin replicate; no zero fill, no carry forward; omit from percentile calculation and report successful/empty counts per bin. Ranges conditional on bin being nonempty.",
+      "interpretation": "Call them conditional pointwise test-week resampling ranges, not confidence intervals. Vertical whiskers describe observed-positive-fraction variation at the original mean probability with forecasts and bin membership fixed. They do not show uncertainty in mean prediction, fitted maps or unobserved labels, and do not cure two-week calibration support. Save mean-prediction resample summaries as auxiliary diagnostics only.",
+      "one_occupied_week": "Report numeric percentiles if defined but flag single_week_support, never suggest independent support from repetitions.",
+      "week_concentration": "Report occupied first-observation test weeks and effective weeks = (sum week case counts)^2 / sum squared week case counts, both overall and per method/bin. Mark thin_week_support if occupied <=2 or effective <2. Effective weeks describe concentration; they are not an independence guarantee.",
+      "zero_success": "Null all percentile endpoints; explicit zero_success status."
+    },
+    "verification": "Reconstruct original bin n/mean probability/positive fraction from predictions; compare all occupied current-panel bins against both saved reliability CSVs. Check sums per method = 2766, week assignments total 2766, unique incident IDs, matching prior/original arrays and labels. Independently expand week draws in verification on selected and extreme bins; synthetic unit checks cover boundary p=0/1, empty bins, partial/zero success and degeneracy."
+  },
+  "run_policy": "Create once; refuse overwrite; all new code and output stays in analysis_root. Original outputs and paper are read-only. No fitting, retraining, tuning, deployment or publication.",
+  "score_table": {
+    "classifier": "saved horizon_witness_dynamic prefix boosting",
+    "datasets_in_order": [
+      "uci",
+      "bpic2013",
+      "bpic2014",
+      "helpdesk",
+      "bpic2012",
+      "external_helpdesk"
+    ],
+    "display_labels": [
+      "Raw",
+      "Term.",
+      "EM",
+      "Follow-up"
+    ],
+    "evaluation_logloss": "Natural-log binary loss after np.clip(p, np.finfo(float).eps, 1-np.finfo(float).eps), matching verify_incidentlens_prior_shift.py. Saved probabilities are evaluated as saved.",
+    "expected_contexts": 12,
+    "expected_metric_rows": 48,
+    "fold": "f70",
+    "horizons_in_order": [
+      4,
+      24
+    ],
+    "matching": "Exact per-context incident ID order, labels, and finite saved probability arrays; reject duplicate IDs, unknown outcomes, missing finite forecasts for supported statuses. Do not pool contexts or folds. Verify saved Brier/log loss/mean/prevalence, original Brier/AUROC, displayed main-table rounded Brier/raw-AUROC/positive fraction, and metadata prediction file hashes. Reconstruct known test IDs from eligible cases with first_observed_at >= calibration_end and < test_stop, y known; compare exact set and original ordered prediction IDs. Keep each unsupported/rejected status verbatim, missing scores remain null; no fallback.",
+    "methods_in_order": [
+      "raw",
+      "terminal",
+      "terminal_corrected_em",
+      "witness"
+    ],
+    "output": "final_logloss_long.csv (48 rows), final_logloss_wide.csv (12 rows), cohort_alignment.csv (12 rows)",
+    "sigmoid_input_clipping": "1e-6 applies only when original sigmoid inputs were transformed. Distinct from evaluation clipping. No sigmoid refits; compare saved map forecasts across prior and original outputs.",
+    "source": "embedded/horizon_scores.tex"
+  },
+  "source_only_revision": {
+    "failed_attempt": "outputs_saved",
+    "original_lock": "saved_scores_pre_run_lock.json",
+    "reason": "Replace bins.sparse accessor with bins['sparse'] in summary construction; add support-count regression test.",
+    "scientific_choices_changed": false
+  },
+  "status": "distribution-verification",
+  "version": "saved-score-distribution-verification-v1"
+}

@@ -1,0 +1,11 @@
+rule,requirement,scope
+full_trace,known outcome; deadline/evidence/first terminal/last exported event before cutoff,retrospective last-event completion requirement
+terminal,known outcome; deadline/evidence/first terminal before cutoff,calibration sample selection
+followup,known outcome; deadline and evidence before cutoff,calibration sample selection
+raw; training constant,original probabilities; constant training positive fraction,comparison forecasts
+known-prior,terminal-calibrated odds use known historical follow-up fraction,prior correction
+EM correction,historical reference fraction estimated with labels hidden,prior correction
+deadline rule,no terminal by deadline; assumes complete recording,sensitivity analysis; test outcomes unchanged
+supplied coverage,positive labels require independent coverage to deadline,additional information assumption
+censoring weights,upweight cases less likely to be observed,requires censoring independence and support
+test-prior oracle,future test fraction,diagnostic unavailable at fitting

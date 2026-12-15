@@ -1,0 +1,13 @@
+arm,reference,paired,better,worse,equal,mean_difference
+terminal_ipcw,terminal,30,21,9,0,-0.009669861849549382
+terminal_ipcw,followup,30,13,17,0,0.0063151818688358475
+terminal_ipcw,raw,30,15,15,0,0.006153053630042632
+terminal_ipcw,coverage_unweighted,30,15,15,0,0.015456030143515705
+terminal_ipcw_normalized,terminal,30,21,9,0,-0.009682962928211884
+terminal_ipcw_normalized,followup,30,13,17,0,0.006302080790173345
+terminal_ipcw_normalized,raw,30,15,15,0,0.0061399525513801305
+terminal_ipcw_normalized,coverage_unweighted,30,15,15,0,0.015442929064853199
+horizon_ipcw,terminal,30,22,8,0,-0.025125891993065082
+horizon_ipcw,followup,30,16,14,0,-0.009140848274679862
+horizon_ipcw,raw,32,20,12,0,-0.01391831568689305
+horizon_ipcw,coverage_unweighted,32,0,0,32,0.0

@@ -1,0 +1,13 @@
+population,variant,status,rows
+all_truth,cal_horizon_witness,ok,640
+all_truth,cal_oracle_mature,ok,640
+all_truth,cal_terminal_observed,ok,640
+all_truth,cal_trace_complete,ok,640
+all_truth,oracle_probability,ok,640
+all_truth,raw,ok,640
+observed_known_truth,cal_horizon_witness,ok,640
+observed_known_truth,cal_oracle_mature,ok,640
+observed_known_truth,cal_terminal_observed,ok,640
+observed_known_truth,cal_trace_complete,ok,640
+observed_known_truth,oracle_probability,ok,640
+observed_known_truth,raw,ok,640

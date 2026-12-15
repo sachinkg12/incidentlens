@@ -1,0 +1,33 @@
+Main findings and limits
+
+Across the original supported primary sigmoid comparisons, raw forecasts beat
+follow-up calibration in 16/31 comparisons and terminal calibration in 18/30.
+These descriptive counts overlap in time and are not independent replications.
+The known-historical-prior adjustment reproduced follow-up Brier scores within
+0.002411 over 30 supported comparisons. It uses a known historical reference
+outcome proportion; a correction using future test proportions is an oracle
+diagnostic, not a deployable method.
+
+For the ServiceNow 24-hour outcome, the terminal-versus-follow-up Brier gap fell
+from 0.0361 with a 7-day calibration window to 0.0030 with 28 days. Comparable
+isotonic gaps were 0.0356 and 0.0031; beta gaps were 0.0368 and 0.0035. Longer
+windows also change sample size and case age, so this does not isolate one cause.
+
+The additional forecast-selection experiment selected calibration in eight
+contexts: six later gains and two ServiceNow losses. It selected raw for two
+BPIC-2012 contexts and fell back to raw for two BPIC-2013 contexts. Paired
+horizons share cases and are not independent replications. Validation selection
+can fail when later cases differ or earlier available labels are selective.
+
+The nonlinear known-truth experiment contains 160 settings: 20 independent
+seeds across eight recording/delay cells, with common random numbers within
+each seed. Follow-up improved expected Brier over terminal in 150 settings
+and worsened it in 10; realized counts were 147 and 13. The complete-label
+sigmoid is a reference from the same family, not a universal optimum.
+
+Keep unsupported maps, empty bins, null values and harmful regimes. The
+reliability panel conditions on fixed forecasts and known outcomes. Resampling
+test weeks does not repair two-week calibration history or missing outcomes.
+Historical event clocks are not audited ingestion clocks. Timer labels require
+complete recording. Censoring weights require independence and support.
+One pooled average cannot replace dataset-specific results and reversals.

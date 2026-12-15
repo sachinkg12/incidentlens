@@ -1,0 +1,89 @@
+{
+  "version": "bidirectional-drift-20261119-v1",
+  "status": "Exploratory extension after inspecting earlier downward-drift results; no paper edit authorized",
+  "regimes": [
+    "stationary_delays",
+    "prevalence_drop",
+    "prevalence_increase"
+  ],
+  "positive_delay_days": [
+    2,
+    14
+  ],
+  "followup_mean_hours": [
+    2,
+    48
+  ],
+  "nonterminal_drop": [
+    0,
+    0.75
+  ],
+  "seeds": [
+    2026111700,
+    2026111701,
+    2026111702,
+    2026111703,
+    2026111704,
+    2026111705,
+    2026111706,
+    2026111707,
+    2026111708,
+    2026111709,
+    2026111710,
+    2026111711,
+    2026111712,
+    2026111713,
+    2026111714,
+    2026111715,
+    2026111716,
+    2026111717,
+    2026111718,
+    2026111719
+  ],
+  "n_calibration": 2500,
+  "n_test": 2500,
+  "decision_hours": 1,
+  "horizon_hours": 24,
+  "test_logit_shift": {
+    "fully_matured": 0,
+    "stationary_delays": 0,
+    "prevalence_drop": -1.5,
+    "terminal_omission": 0,
+    "prevalence_increase": 1.5
+  },
+  "terminal_drop": {
+    "fully_matured": 0,
+    "stationary_delays": 0,
+    "prevalence_drop": 0,
+    "terminal_omission": 0.6,
+    "prevalence_increase": 0
+  },
+  "rules": [
+    "trace_complete",
+    "terminal_observed",
+    "horizon_witness",
+    "oracle_mature"
+  ],
+  "variants": [
+    "raw",
+    "oracle_probability",
+    "cal_trace_complete",
+    "cal_terminal_observed",
+    "cal_horizon_witness",
+    "cal_oracle_mature"
+  ],
+  "populations": [
+    "all_truth",
+    "observed_known_truth"
+  ],
+  "raw_score": "expit(0.8*x-0.3); x is available in the first event; no classifier fitting",
+  "truth": "x~N(0,1); y~Bernoulli(expit(x+split_shift)); negative first terminal strictly between decision/deadline; positive terminal deadline+[0.5,1.5]*delay_days",
+  "arrivals": "Calibration uniform integer seconds in [-30days,0), or [-90days,-60days) for fully_matured; testing [0,30days)",
+  "recording": "First event always retained; candidate followup deadline+Exponential(mean), retained only before terminal; administrative event terminal+Uniform[0.5,3]days; both nonterminal candidates independently thinned; terminal independently thinned only in omission regime; observed export ends at day35, while the complete generated truth extends beyond it",
+  "oracle_scope": "Complete generated first-terminal history is truth. Oracle_mature knows complete-history labels after deadline. Terminal omission changes reconstructed recorded labels and explicitly violates the complete-record observation contract; it is not evidence of errors in the public logs",
+  "calibration": "C=1 sigmoid on clipped probability logits; >=30 cases and both classes; reject nonpositive slope and ConvergenceWarning; no fallback",
+  "evaluation": "Primary all-test true-label Brier and exact conditional expected Brier under known p; also observed-known subset evaluated with realized true labels and apparent observed-label Brier separately recorded. Known unconditional p is not a conditional truth probability after outcome-dependent follow-up selection, so expected Brier/probability MSE are null on that subset. All scenarios/seeds retained; no tuning to signs",
+  "replications": "20 independent seed streams; common random numbers across factorial cells within a seed. Cells are dependent and not independent empirical deployments",
+  "expected_contexts": 480,
+  "observation_export_end_days": 35
+}

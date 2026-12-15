@@ -1,0 +1,11 @@
+dataset,horizon,fold,family,recipe,reference,witness_status,reference_status,delta_brier,status,n_known,n_unknown,low,high
+uci,4,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0054787834257111,ok,2766,0,-0.0054787834257111,-0.0054787834257111
+uci,24,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0290641658506078,ok,2766,0,-0.0290641658506078,-0.0290641658506078
+bpic2014,4,f70,gb,existing_c1,terminal_observed,ok,ok,0.0056891079608559,ok,6760,59,-0.0030124109377641,0.0142921791780886
+bpic2014,24,f70,gb,existing_c1,terminal_observed,ok,ok,0.0034232712772911,ok,6742,77,-0.0079073625236109,0.0146765940682646
+helpdesk,4,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0007982992317787,ok,892,0,-0.0007982992317787,-0.0007982992317787
+helpdesk,24,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0095725362397191,ok,892,0,-0.0095725362397191,-0.0095725362397191
+bpic2012,4,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0141506111542829,ok,1650,0,-0.0141506111542829,-0.0141506111542829
+bpic2012,24,f70,gb,existing_c1,terminal_observed,ok,ok,-0.0377169594511985,ok,1648,2,-0.0388833631367122,-0.0364591207124698
+external_helpdesk,4,f70,gb,existing_c1,terminal_observed,ok,ok,5.6979671028934185e-05,ok,10840,225,-0.0202785666846856,0.020390208733299
+external_helpdesk,24,f70,gb,existing_c1,terminal_observed,ok,ok,0.0003656972285507,ok,10819,246,-0.021874696943905,0.0225898308464247

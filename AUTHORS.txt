@@ -1,0 +1,6 @@
+Sachin Gupta
+Independent Researcher, San Jose, USA
+ORCID: https://orcid.org/0009-0009-7422-4967
+
+Third-party data creators and source terms are listed in DATA_SOURCES.txt.
+No general software reuse license has been selected for this local copy.

@@ -1,0 +1,56 @@
+{
+  "version": "cutoff-available-reference-prior-correction-v1",
+  "status": "Exploratory fixed-score mechanism comparison; historical observation assumptions remain unverified",
+  "datasets": [
+    "uci",
+    "bpic2013",
+    "bpic2014",
+    "helpdesk",
+    "bpic2012",
+    "external_helpdesk"
+  ],
+  "horizons": [
+    4,
+    24
+  ],
+  "folds": [
+    "f50",
+    "f60",
+    "f70"
+  ],
+  "family": "gb",
+  "base_classifier": "Original frozen horizon_witness_dynamic prefix boosting; no classifier fits or test-dependent model selection",
+  "unlabeled_reference": "Only saved horizon-witness-admitted calibration probabilities with decision/deadline/evidence before original test cutoff. Labels are masked in EM. This is the witnessed calibration population, NOT all arrivals or future test population.",
+  "source": "Existing saved terminal_observed sigmoid; source prior is terminal calibration label prevalence",
+  "estimated_correction": "Saerens binary EM on source-calibrated reference probabilities. Odds multiplied by target prior odds/source prior odds. Reference prior estimated solely from cutoff-available probabilities; never test forecasts or outcomes.",
+  "diagnostics": [
+    "known_witness_calibration_prior",
+    "oracle_test_prior_NONDEPLOYABLE"
+  ],
+  "diagnostic_scope": "First diagnostic uses actual witnessed calibration prevalence available before cutoff, but labels excluded from EM. Second deliberately uses true known-test prevalence as nondeployable oracle only; never mix either with estimated arm.",
+  "variants": [
+    "raw",
+    "terminal",
+    "witness",
+    "terminal_corrected_em",
+    "terminal_corrected_known_reference_prior",
+    "terminal_corrected_oracle_test_prior"
+  ],
+  "em": {
+    "tolerance": 1e-10,
+    "max_iterations": 10000,
+    "epsilon": 1e-06,
+    "flat_tolerance": 1e-12,
+    "initial_prior": "terminal source prevalence",
+    "boundary_status": "ok_boundary",
+    "nonconvergence": "explicit failure; no probabilities or fallback"
+  },
+  "metrics": "Brier and log loss on identical saved known test cases; all paired differences against terminal and witness, no averaged winner across sources",
+  "class_conditional_check": "Descriptive KS distance on raw score within each class, terminal versus witnessed calibration; overlapping samples, no inferential p-values",
+  "expected_contexts": 36,
+  "expected_metric_rows": 216,
+  "expected_contrast_rows": 288,
+  "stop_rule": "Retain all36 contexts/all statuses/all diagnostics. Do not tune epsilon, tolerance, references or recipes after seeing performance. Source-only fixes use a new immutable run version. No new novelty claim from correction failure.",
+  "assumptions": "Source posterior probabilities are adequately calibrated and source/reference score distributions within each outcome class are stable; both are unverified assumptions. EM convergence or mean source residual does not validate them.",
+  "overlap": "The witnessed unlabeled reference includes terminal cases used to fit the source sigmoid. This is a legal pre-cutoff composition diagnostic, not independent target sampling; no standard EM asymptotic guarantee or likelihood-based hypothesis test is claimed."
+}

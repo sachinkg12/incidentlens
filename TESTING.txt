@@ -1,0 +1,19 @@
+Verification scope
+
+verify_distribution.py checks distribution file hashes. reproduce_numbers.py
+reconstructs all 12 numerical CSV references. These establish saved-file
+integrity and numerical consistency; neither proves the source clocks are true.
+
+Tests cover temporal eligibility, equal-time boundaries, label availability,
+unknown outcomes, unsupported maps, calibration families, independent verifier
+attacks, score alignment, censoring support and immutable output refusal.
+
+Independent nonlinear verification regenerates truth and events, reconstructs
+pools, refits maps and recomputes metrics. Selection verification independently
+checks boundaries, no later-label use for choice, failed maps, deterministic
+tie order, predictions, metrics and conditional resampling results.
+
+Recorded distribution test counts and outcomes appear in VALIDATION.json after
+the archive check. Requirements and commands are in REPRODUCE.txt. Provider
+integration tests skip when their original input files are absent. No live
+service or external forecasting deployment is validated by these checks.

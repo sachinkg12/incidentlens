@@ -1,0 +1,22 @@
+{
+  "version": "posthoc-calibration-controls-v1",
+  "status": "Post-hoc falsification on inspected periods; no independent confirmation or model selection",
+  "datasets": ["uci", "bpic2013", "bpic2014", "helpdesk", "bpic2012", "external_helpdesk"],
+  "horizons": [4, 24],
+  "folds": ["f50", "f60", "f70"],
+  "families": ["gb", "rf", "linear_svm"],
+  "rules": ["trace_complete", "terminal_observed", "horizon_witness"],
+  "recipes": ["existing_c1", "unpenalized", "intercept_only", "pool_constant"],
+  "base_classifier": "Frozen horizon_witness training, dynamic/prefix features; no base classifier fitting",
+  "c1": "Use saved maps and probabilities; leave-calibration-week-out uses original LogisticRegression C=1,max_iter=2000",
+  "unpenalized": "Analytic complete/quasi-separation rejection; BFGS mean logistic loss on calibration-standardized input; max_iter=2000; normalized gradient infinity norm <=1e-7 required; positive original-unit slope required",
+  "intercept_only": "GB/RF only; fixed slope one on original clipped probability logit; intercept root brentq; SVM explicitly not applicable",
+  "pool_constant": "Calibration prevalence when n>=1; single-class constants allowed and explicitly distinguished from sigmoid support",
+  "sigmoid_support": "n>=30 and both classes; failures explicit, no fallback",
+  "clipping": 0.000001,
+  "lag_bins_hours": [6, 24],
+  "unknown_bounds": "All supported map contrasts: ((n*d-u)/(n+u),(n*d+u)/(n+u)); hypothetical adjudication under same target, not an interval or missingness correction",
+  "temporal": "All test-week deletion arithmetic; final-block GB only, remove each occupied witness-calibration arrival week jointly from terminal/witness C1 refits; no week selection or classifier refits",
+  "preservation_roots": ["outputs/incidentlens_horizon_20261117", "outputs/incidentlens_robustness_20261117", "outputs/incidentlens_external_helpdesk_20261117", "outputs/incidentlens_external_robustness_20261117", "outputs/incidentlens_strengthening_20261117"],
+  "reporting": "Retain complete grid, all statuses and all signs; no winner selection; raw SVM probability metrics not applicable"
+}

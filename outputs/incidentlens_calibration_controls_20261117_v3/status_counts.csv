@@ -1,0 +1,15 @@
+recipe,status,rows
+existing_c1,insufficient_calibration_support,42
+existing_c1,nonpositive_calibration_slope,12
+existing_c1,ok,270
+intercept_only,insufficient_calibration_support,28
+intercept_only,not_applicable_svm_no_native_probability,108
+intercept_only,ok,188
+pool_constant,empty_calibration_pool,30
+pool_constant,ok,294
+raw,not_applicable_svm_no_native_probability,36
+raw,ok,72
+training_prior,ok,108
+unpenalized,insufficient_calibration_support,42
+unpenalized,nonpositive_calibration_slope,12
+unpenalized,ok,270

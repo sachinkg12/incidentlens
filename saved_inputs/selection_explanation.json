@@ -1,0 +1,127 @@
+{
+  "interpretation": "Available B outcomes differed from eventual full B outcomes; selected terminal sigmoid lowered probabilities and later C outcomes had a higher positive fraction. This explains the observed prediction-error direction but does not establish business causes of temporal changes. Full B outcomes were unavailable to the original selection step and were not used by it.",
+  "preservation": "No locked experiment, original project or paper file modified.",
+  "rows": [
+    {
+      "group": "B_available_at_selection",
+      "horizon": 4,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.17174260231165459,
+          "mean_probability": 0.7845766480018521
+        },
+        "raw": {
+          "brier": 0.17532299531378767,
+          "mean_probability": 0.8111222977800556
+        },
+        "terminal_observed": {
+          "brier": 0.16945368034048003,
+          "mean_probability": 0.727568426058968
+        }
+      },
+      "n": 728,
+      "positive_fraction": 0.7403846153846154
+    },
+    {
+      "group": "B_all_eventual_known_posthoc",
+      "horizon": 4,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.15538032560584417,
+          "mean_probability": 0.7809252758201061
+        },
+        "raw": {
+          "brier": 0.1564343755627626,
+          "mean_probability": 0.8080110774165296
+        },
+        "terminal_observed": {
+          "brier": 0.15822831547396696,
+          "mean_probability": 0.7230783540619462
+        }
+      },
+      "n": 923,
+      "positive_fraction": 0.7757313109425785
+    },
+    {
+      "group": "C_later_known",
+      "horizon": 4,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.12801353274156718,
+          "mean_probability": 0.806617280054401
+        },
+        "raw": {
+          "brier": 0.12899508000216137,
+          "mean_probability": 0.8302755109445665
+        },
+        "terminal_observed": {
+          "brier": 0.13244067603323334,
+          "mean_probability": 0.7499347499116065
+        }
+      },
+      "n": 922,
+      "positive_fraction": 0.8134490238611713
+    },
+    {
+      "group": "B_available_at_selection",
+      "horizon": 24,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.21696293908080033,
+          "mean_probability": 0.5220017156263094
+        },
+        "raw": {
+          "brier": 0.22662092327445796,
+          "mean_probability": 0.5790844241144623
+        },
+        "terminal_observed": {
+          "brier": 0.21632281783143578,
+          "mean_probability": 0.4301279993365217
+        }
+      },
+      "n": 595,
+      "positive_fraction": 0.4689075630252101
+    },
+    {
+      "group": "B_all_eventual_known_posthoc",
+      "horizon": 24,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.21948487148758392,
+          "mean_probability": 0.5133882809174635
+        },
+        "raw": {
+          "brier": 0.2152224561625627,
+          "mean_probability": 0.5717584475810543
+        },
+        "terminal_observed": {
+          "brier": 0.24041929743870438,
+          "mean_probability": 0.42116695379667773
+        }
+      },
+      "n": 923,
+      "positive_fraction": 0.5742145178764897
+    },
+    {
+      "group": "C_later_known",
+      "horizon": 24,
+      "methods": {
+        "horizon_witness": {
+          "brier": 0.2272990202182045,
+          "mean_probability": 0.5256136406543126
+        },
+        "raw": {
+          "brier": 0.2149590410976875,
+          "mean_probability": 0.5828075533270994
+        },
+        "terminal_observed": {
+          "brier": 0.25978082611575193,
+          "mean_probability": 0.4312550663783729
+        }
+      },
+      "n": 922,
+      "positive_fraction": 0.6453362255965293
+    }
+  ],
+  "type": "Post-hoc descriptive explanation; not a new model-selection experiment or changed protocol"
+}

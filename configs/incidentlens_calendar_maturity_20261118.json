@@ -1,0 +1,53 @@
+{
+  "version": "calendar-maturity-comparator-v1",
+  "status": "Exploratory mechanism/observation-contract comparison; scientific settings fixed before full execution; no new classifier fitting",
+  "base_run": "outputs/incidentlens_controlled_stream_20261117_v3",
+  "base_protocol": "configs/incidentlens_controlled_stream_20261117.json",
+  "base_grid": "Reuse all 32 original factor cells and 20 seeds (640 contexts), original cases/events/truth/scores/test identities and saved reference maps",
+  "cutoff_seconds": 0,
+  "deadline_guard": "Calibration split and deadline strictly before cutoff, including for early negative outcomes",
+  "timer_target": "No observed terminal receipt/event at or before deadline. A timer certifies the recorded endpoint only with a complete durable prefix and case/forecast registry; it cannot authenticate terminal completeness or source event time",
+  "timer_label": "Among matured eligible opportunities, 0 if a terminal record at/before deadline is present in the prefix strictly before cutoff, otherwise 1",
+  "certified_timer": "Admit evidenced negatives (terminal at/before deadline and strictly before cutoff), even if coverage ends before deadline; otherwise admit positive only if exogenous coverage_end>=deadline. Always require common deadline<cutoff; never infer coverage from last event.",
+  "base_coverage": "Every base case has synthetic global export coverage_end at day35, but the timer certificate is clipped to min(coverage_end, cutoff), representing only the complete prefix already observed at calibration. Terminal omission violates complete latent terminal recording, not observed receipt-prefix coverage.",
+  "rules": [
+    "trace_complete",
+    "terminal_observed",
+    "horizon_witness",
+    "oracle_mature",
+    "calendar_naive",
+    "calendar_certified"
+  ],
+  "variants": [
+    "raw",
+    "oracle_probability",
+    "cal_trace_complete",
+    "cal_terminal_observed",
+    "cal_horizon_witness",
+    "cal_oracle_mature",
+    "cal_calendar_naive",
+    "cal_calendar_certified"
+  ],
+  "populations": [
+    "all_truth",
+    "observed_known_truth"
+  ],
+  "stress": {
+    "regime": "stationary_delays",
+    "positive_delay_days": 14,
+    "followup_mean_hours": 48,
+    "nonterminal_drop": 0.75,
+    "truncation_fraction": 0.5,
+    "seed_offset": 830001,
+    "coverage_horizon_fraction": 0.5,
+    "selection": "Exact floor(half of calibration cases) selected by seeded permutation, independent of truth and raw score; remove records after decision+half horizon only in calibration; preserve first record, registry, scores and complete test histories",
+    "reference_maps": "Refit all six maps on the silently truncated calibration stream. Oracle_mature uses original latent known truth. No test labels enter fitting"
+  },
+  "calibration": "Existing C=1 logistic map on clipped raw logits; n>=30 and both classes, positive slope and convergence required; failed maps explicit without fallback",
+  "evaluation": "All generated test cases use true realized and expected Brier; observed-known subset receives realized true/observed-label losses only, never unconditional expected losses",
+  "comparisons": "Each timer-minus-witness, timer-minus-terminal and timer-minus-mature contrast on identical test cases; raw and all original references retained",
+  "expected_base_contexts": 640,
+  "expected_truncation_contexts": 20,
+  "scope": "Complete-terminal certified base timer must equal oracle_mature exactly. Equal pools are a duplicate reference, not a novel method. Omission/truncation diagnose assumptions and do not validate any historical timestamp or reclassify historical unknowns",
+  "stop_rule": "Run every locked context once and retain all nulls, signs and failures; no settings tuned to force a reversal"
+}

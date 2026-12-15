@@ -1,0 +1,74 @@
+Reproducing saved results
+
+Run commands from the repository root. Python 3.14.3 and the exact dependency
+versions in requirements-locked.txt were used for distribution verification.
+The broad requirements.txt describes the core software dependencies; matching
+those alone does not guarantee identical numerical outputs.
+
+  python -m venv .venv
+  .venv/bin/python -m pip install -r requirements-locked.txt
+  .venv/bin/python scripts/verify_distribution.py
+  .venv/bin/python scripts/reproduce_numbers.py --out validation_runs/numbers
+
+The last command reconstructs the numerical data for Tables 1-7 and Figures 1-3.
+It checks every consumed input hash and compares all 12 generated CSV files
+against the distributed reference results. Table 1 and Figure 1 are illustrative
+definitions; the other files use saved scientific results. This command does
+not retrain classifiers, authenticate historical clocks or regenerate manuscript
+layout. Select one item with --item Table3 or --item Figure2.
+
+Unit and corruption tests:
+  .venv/bin/python -m pytest -q
+
+Saved-score and reliability reconstruction (choose an absent output directory):
+  .venv/bin/python studies/calibration_checks/analyze_saved_scores.py --out studies/calibration_checks/outputs_saved_reproduced
+
+This independently recalculates losses, statuses, exact cohort membership,
+sigmoid and EM predictions, and 1,000 test-week draws for 30 reliability bins.
+It does not refit the historical classifier or calibration maps. The embedded
+numerical table snapshots are integrity references, not manuscript files.
+
+Known-truth nonlinear simulation verification:
+  .venv/bin/python scripts/verify_nonlinear_distribution.py
+
+This independently reconstructs all 160 saved streams, observed events, strict
+timing pools, calibration fits and predictions. It checks complete generated
+truth as well as the observed-known subset. No cell or failed fit is discarded.
+To generate new streams rather than verify saved streams, use a new directory:
+  .venv/bin/python studies/calibration_checks/nonlinear_stream.py --out studies/calibration_checks/new_nonlinear
+
+Forecast selection reconstruction:
+  .venv/bin/python scripts/reproduce_selection.py --out studies/forecast_selection/work/outputs/reproduced
+
+This runs plan, prepare, independent prepared-phase verification, evaluate and
+independent complete-phase verification. It reuses unchanged saved raw scores,
+refits calibration maps on the first chronological third, chooses on labels
+available in the second third, and evaluates on the final third. Numerical CSVs
+are compared against the original reference calculations. It does not retrain
+base classifiers. Previously inspected sources make this exploratory evidence.
+
+Derived cases, prediction scores, final comparison tables and complete nonlinear
+streams are included. The larger earlier simulations retain their aggregate
+CSV results and source/configurations, but not every per-case simulation dump.
+Their independent full-run verifiers require regenerating those dumps. Raw
+provider archives and fitted base classifier objects are not distributed.
+Rebuilding provider-derived cases requires obtaining the original data under
+their source terms; dataset configurations and conversion scripts are included.
+Do not treat this as a verified end-to-end rerun of every historical experiment.
+
+All writes above create new output directories. Distribution manifests are
+new checks on this distribution. Renamed source files have new hashes. These
+records do not assert that the renamed files were the original execution lock.
+Original source records and results are preserved separately.
+
+Portable worked example (synthetic receipt times, no provider download):
+  .venv/bin/python scripts/run_audit.py --example --out validation_runs/example
+  .venv/bin/python scripts/run_audit.py --verify validation_runs/example
+
+For your own log, replace --example with --events EVENTS.csv --scores SCORES.csv
+--protocol PROTOCOL.json. The worked example's inputs and the documented field
+checks in src/incidentlens/audit.py specify the required schema. The audit reports
+timing evidence, excluded cohorts, outcome proportions, raw/calibrated errors,
+unsupported maps and forecast-specific bounds for unknown outcomes. The target
+is absence of a first RECEIVED terminal record by deadline; receipt time must
+be measured or its provenance supplied. This example does not verify old clocks.

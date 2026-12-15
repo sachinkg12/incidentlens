@@ -1,0 +1,6 @@
+variant,status,rows
+calibrated,insufficient_calibration_support,42
+calibrated,nonpositive_calibration_slope,26
+calibrated,ok,256
+raw,ok,36
+training_prior,ok,36

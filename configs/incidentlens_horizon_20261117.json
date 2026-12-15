@@ -1,0 +1,117 @@
+{
+  "version": "horizon-availability-v1",
+  "client_date": "2026-11-17",
+  "purpose": "isolate label-availability selection and incremental workflow information; not invent a model contribution",
+  "development_logs": [
+    "uci",
+    "bpic2013",
+    "bpic2014",
+    "helpdesk"
+  ],
+  "fresh_external_log": "bpic2012; raw records not acquired or inspected before this lock; published metadata and endpoint definitions inspected",
+  "external_scope": "validation of a fixed procedure fitted within the new log, not zero-shot model transfer or a fresh IT organization",
+  "decision_hours_after_first_observed_record": 1,
+  "horizons_hours": [
+    4,
+    24
+  ],
+  "target": "no first recorded terminal transition by decision+horizon; explicitly not actual resolution, SLA breach, or intervention benefit",
+  "terminal_states": {
+    "uci": [
+      "Resolved",
+      "Closed"
+    ],
+    "bpic2013": [
+      "Resolved",
+      "Closed"
+    ],
+    "bpic2014": [
+      "Closed",
+      "Resolved",
+      "Problem Closure"
+    ],
+    "helpdesk": [
+      "Resolved",
+      "Closed"
+    ],
+    "bpic2012": [
+      "A_ACTIVATED",
+      "A_DECLINED",
+      "A_CANCELLED"
+    ]
+  },
+  "bpic2012_adapter": "all timestamped XES events; terminal application activities only on lifecycle complete; drop case-level enrichment/amount; use event activity and resource only",
+  "label_availability": "negative first terminal timestamp if <=deadline; positive first observed event at or after deadline with no terminal by deadline; unknown if neither witnessed",
+  "eligibility": "first record observed; no recorded terminal at/before decision; nonnegative user elapsed; no oracle resolved_at eligibility",
+  "maturity_arms": [
+    "trace_complete",
+    "terminal_observed",
+    "horizon_witness"
+  ],
+  "maturity_definitions": {
+    "trace_complete": "a terminal is recorded and every exported case record precedes cutoff",
+    "terminal_observed": "first terminal record precedes cutoff",
+    "horizon_witness": "target-specific evidence precedes cutoff; terminal need not occur"
+  },
+  "common_guard": "decision+horizon strictly before each fit/calibration availability cutoff for every maturity arm",
+  "features": [
+    "static_plus_elapsed",
+    "dynamic"
+  ],
+  "feature_exclusions": "outcomes, workload/arrivals, knowledge/notify; BPIC14 joined descriptors excluded; no new timing feature claim",
+  "model": {
+    "family": "HistGradientBoostingClassifier",
+    "max_iter": 200,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "l2_regularization": 1,
+    "early_stopping": false,
+    "class_weight": null,
+    "random_state": 42
+  },
+  "folds": [
+    {
+      "train_fraction": 0.5,
+      "calibration_end": 0.6,
+      "test_end": 0.7
+    },
+    {
+      "train_fraction": 0.6,
+      "calibration_end": 0.7,
+      "test_end": 0.8
+    },
+    {
+      "train_fraction": 0.7,
+      "calibration_end": 0.8,
+      "test_end": 1.0
+    }
+  ],
+  "split_clock": "first observed record timestamp; ties remain on the same side; nonoverlapping test arrival blocks",
+  "calibration": "same classifier held fixed, sigmoid C1; compare all three availability arms on disjoint calibration arrivals; at least30 cases and both classes; negative slopes flagged and not deployed",
+  "evaluation": "all fitted arms evaluated on identical eligible, horizon-witness-labeled test cases; include unresolved traces only when horizon evidence exists; report unknown-label coverage",
+  "metrics": [
+    "AUROC if both classes",
+    "average_precision with prevalence",
+    "Brier",
+    "logloss",
+    "mean predicted risk",
+    "calibration bins",
+    "training-prior baseline",
+    "review capture"
+  ],
+  "review": "hourly new-score batches at next hour; first recorded terminal eligibility at review; score-time horizon remains future;5/10/20 percent arrival-funded budget and1/2/5 slots; no future arrivals or real cost claims",
+  "uncertainty": "nonoverlapping folds reported separately; calendar-week conditional bootstrap1000 on final fold; report cluster counts; no blanket confirmation or multiplicity claim",
+  "gates": [
+    "future truncation invariance",
+    "user-endpoint perturbation invariance",
+    "witness proof before cutoff",
+    "strict equal followup guard",
+    "common test IDs",
+    "classifier fixed across calibration arms",
+    "prefix-only baseline",
+    "independent source reconstruction",
+    "external protocol locked before raw acquisition"
+  ],
+  "interpretation": "retain negative results; report target change; do not claim novelty of general landmarking/delayed-label principles; no acceptance guarantee",
+  "prior_archive_sha256": "f5acb96f0fcd075f18abdd3829f14adde9ab903fa22cc3106415d688bea4aa0d"
+}
