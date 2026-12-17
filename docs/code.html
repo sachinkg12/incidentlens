@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IncidentLens developer guide. Find the Python entry points, input schema, output files and verification commands.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Code guide · IncidentLens</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html#top" aria-label="IncidentLens home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        IncidentLens
+      </a>
+      <nav aria-label="Documentation">
+        <a href="index.html#method">Method</a>
+        <a href="index.html#results">Results</a>
+        <a href="index.html#reproduce">Reproduce</a>
+        <a href="code.html" aria-current="page">Code</a>
+      </nav>
+      <a class="source-link" href="https://github.com/sachinkg12/incidentlens">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell code-hero" aria-labelledby="code-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Developer documentation</p>
+        <h1 id="code-title">IncidentLens <em>code guide</em></h1>
+        <p class="hero-intro">Choose a script, understand the inputs, and follow the code from event records to a report you can verify.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#run">Run an audit <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#repository-map">Find the code <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="code-overview">
+        <h2>Two starting points</h2>
+        <ul>
+          <li>
+            <span class="code-marker" aria-hidden="true">01</span>
+            <div><a href="#audit-example">Audit forecasts you already have</a><p>Use <code>run_audit.py</code> with an event log and saved predicted probabilities.</p></div>
+          </li>
+          <li>
+            <span class="code-marker" aria-hidden="true">02</span>
+            <div><a href="#study-output">Check the study’s numbers</a><p>Use <code>reproduce_numbers.py</code> to reconstruct tables and figure data from saved results.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="shell code-layout">
+      <aside class="code-sidebar">
+        <nav aria-label="On this page">
+          <a href="#run">Commands</a>
+          <a href="#audit-flow">Audit flow</a>
+          <a href="#repository-map">Repository map</a>
+          <a href="#inputs">Inputs</a>
+          <a href="#outputs">Outputs</a>
+          <a href="#checks">Checks</a>
+        </nav>
+      </aside>
+
+      <div class="code-content">
+        <section class="code-section" id="run" aria-labelledby="run-title">
+          <h2 id="run-title">Choose a command</h2>
+          <p>Run commands from the repository root. The verified setup uses Python 3.14.3 and the versions in <code>requirements-locked.txt</code>. Install them in a virtual environment using the <a href="index.html#reproduce">setup instructions</a>.</p>
+          <h3 id="audit-example">Audit the example or your own log</h3>
+          <p>The example uses synthetic data with recorded receipt times. Once it runs, open the generated <code>report.html</code> and look in <code>inputs/</code> for the three files accepted by the command.</p>
+          <div class="command-card">
+            <div class="command-header">
+              <h4>Run and verify the example</h4>
+              <button class="copy-button" type="button" data-copy="audit-example-command">Copy commands</button>
+            </div>
+            <pre tabindex="0" aria-label="Example audit commands"><code id="audit-example-command">.venv/bin/python scripts/run_audit.py --example --out validation_runs/example
+.venv/bin/python scripts/run_audit.py --verify validation_runs/example</code></pre>
+          </div>
+          <p>Pass your own files when you have timestamped events and one saved probability for each case you want to audit.</p>
+          <div class="command-card">
+            <div class="command-header">
+              <h4>Audit a supplied log</h4>
+              <button class="copy-button" type="button" data-copy="own-log-command">Copy command</button>
+            </div>
+            <pre tabindex="0" aria-label="Command for a supplied log"><code id="own-log-command">.venv/bin/python scripts/run_audit.py \
+  --events EVENTS.csv --scores SCORES.csv --protocol PROTOCOL.json \
+  --out validation_runs/own-log</code></pre>
+          </div>
+          <p>Use a fresh output directory for each invocation. <code>--example-unknown</code> adds unresolved cases so you can see how the audit reports missing outcomes.</p>
+
+          <h3 id="study-output">Reconstruct a saved result</h3>
+          <p><code>reproduce_numbers.py</code> reads the distributed results, checks the hashes of its inputs, and compares the reconstructed CSVs with <code>reference_results/</code>. Use <code>--item</code> to select a table or figure.</p>
+          <div class="command-card">
+            <div class="command-header">
+              <h4>Reproduce the main score table</h4>
+              <button class="copy-button" type="button" data-copy="table-command">Copy command</button>
+            </div>
+            <pre tabindex="0" aria-label="Saved result reproduction command"><code id="table-command">.venv/bin/python scripts/reproduce_numbers.py \
+  --item Table3 --out validation_runs/table3</code></pre>
+          </div>
+          <p>Omit <code>--item</code> to reconstruct all the distributed numerical tables and figure data. The <a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/REPRODUCE.txt">full reproduction instructions</a> also cover the nonlinear simulation and chronological forecast-selection experiment.</p>
+        </section>
+
+        <section class="code-section" id="audit-flow" aria-labelledby="audit-flow-title">
+          <h2 id="audit-flow-title">Follow the audit through the code</h2>
+          <p><a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/scripts/run_audit.py"><code>scripts/run_audit.py</code></a> loads the command-line entry point in <a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/src/incidentlens/audit.py"><code>src/incidentlens/audit.py</code></a>. The audit fits adjustments to the probabilities supplied in the score file.</p>
+          <ol class="code-flow">
+            <li><code>read_inputs()</code><strong>Validate</strong><p>Check required columns, UTC offsets, period boundaries and whether the supplied scores were available by prediction time.</p></li>
+            <li><code>derive_cases()</code><strong>Find outcomes</strong><p>Calculate each deadline, find the first received completion and record the evidence used to establish its outcome.</p></li>
+            <li><code>audit()</code><strong>Compare forecasts</strong><p>Choose earlier cases, fit an adjustment for each rule, and score the same later cases with known outcomes.</p></li>
+            <li><code>write_audit()</code><strong>Write the report</strong><p>Save the inputs, predictions, counts, metrics and checksums. <code>verify()</code> reconstructs the outputs.</p></li>
+          </ol>
+          <p>The common rule requires the deadline and outcome evidence to precede the relevant cutoff. A completion-only sample additionally needs a completion record before testing starts. The whole-history sample also requires the last exported record before that time. The sigmoid fit needs at least 30 cases with both outcomes. Failed fits appear with an explicit status.</p>
+        </section>
+
+        <section class="code-section" id="repository-map" aria-labelledby="repository-title">
+          <h2 id="repository-title">Repository map</h2>
+          <p>Open a file or directory at the paper’s pinned code version.</p>
+          <div class="code-table-wrapper">
+            <table class="code-table">
+              <thead><tr><th scope="col">Location</th><th scope="col">What lives there</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/src/incidentlens/audit.py"><code>src/incidentlens/audit.py</code></a></th><td>Input validation, timing rules, sigmoid fitting, scoring and reports for externally supplied forecasts.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/src/incidentlens/data/loader.py"><code>data/loader.py</code></a> and <a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/src/incidentlens/features/builder.py"><code>features/builder.py</code></a></th><td>The historical experiment’s log loader and feature preparation. Source column and state mappings live in <a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/configs"><code>configs/</code></a>.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/scripts/incidentlens_horizon_v3.py"><code>incidentlens_horizon_v3.py</code></a></th><td>Builds the paper’s four- and 24-hour cohorts, chronological splits and forecasts. Running this historical pipeline requires the provider data.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/blob/f38782fd993ad32feeb575c5b47b803f00502a2a/scripts/incidentlens_calendar_windows.py"><code>incidentlens_calendar_windows.py</code></a></th><td>Compares 7-, 14- and 28-day calibration histories using the same earlier classifier and test cases within a setting.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/studies/calibration_checks"><code>studies/calibration_checks/</code></a> and <a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/studies/forecast_selection"><code>studies/forecast_selection/</code></a></th><td>Saved-score checks, nonlinear simulations and the experiment that uses earlier evidence to choose which forecast to test later.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/saved_inputs"><code>saved_inputs/</code></a> and <a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/reference_results"><code>reference_results/</code></a></th><td>Distributed numerical inputs and the CSV references checked during reproduction.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a/tests"><code>tests/</code></a></th><td>Tests for time boundaries, missing outcomes, unsupported fits, scoring, integrity and reproduction.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="code-section" id="inputs" aria-labelledby="inputs-title">
+          <h2 id="inputs-title">What the audit reads</h2>
+          <p>Start from the example’s saved <code>inputs/</code> files. All timestamps include a timezone offset, such as <code>2026-01-08T12:00:00Z</code>.</p>
+          <div class="input-grid">
+            <article class="input-card">
+              <h3><code>events.csv</code></h3>
+              <dl>
+                <dt><code>case_id</code>, <code>event_id</code></dt><dd>Identify a row within its case. Each pair is unique.</dd>
+                <dt><code>event_time</code>, <code>available_at</code></dt><dd>When the event occurred and when its record was available. The audit uses availability to make timing decisions.</dd>
+                <dt><code>is_terminal</code></dt><dd>Use <code>1</code> for a completion record and <code>0</code> for another event.</dd>
+              </dl>
+            </article>
+            <article class="input-card">
+              <h3><code>scores.csv</code></h3>
+              <dl>
+                <dt><code>case_id</code>, <code>model_id</code></dt><dd>Provide one score per case using the same declared model.</dd>
+                <dt><code>decision_at</code>, <code>score_available_at</code></dt><dd>The decision time and when its probability was available. A score must be available by its decision time.</dd>
+                <dt><code>score</code></dt><dd>A probability from 0 to 1 that completion will remain unrecorded by the deadline.</dd>
+              </dl>
+            </article>
+            <article class="input-card">
+              <h3><code>protocol.json</code></h3>
+              <dl>
+                <dt><code>schema_version</code>, <code>horizon_hours</code></dt><dd>Use version <code>1</code> and a positive forecast horizon.</dd>
+                <dt>Time boundaries</dt><dd>Supply <code>model_trained_until</code>, <code>calibration_start</code>, <code>test_start</code>, <code>test_end</code> and <code>evaluation_at</code> in chronological order. Test end may equal evaluation time.</dd>
+                <dt>Source and model</dt><dd>Set <code>availability_provenance</code> to the actual origin of your receipt times and <code>model_id</code> to the score file’s model. An optional <code>training_prevalence</code> adds a constant baseline.</dd>
+              </dl>
+            </article>
+          </div>
+          <p>The deadline is <code>decision_at + horizon_hours</code>. For example, a 10 a.m. decision with a four-hour horizon gives a 2 p.m. deadline. The portable audit reads decision times from the score file. The historical study sets them one hour after first observation.</p>
+          <p>Allowed availability declarations are <code>measured_first_receipt</code>, <code>historical_timestamp_assumption</code> and <code>synthetic</code>. Before evaluation, retain only event records available strictly before <code>evaluation_at</code>.</p>
+        </section>
+
+        <section class="code-section" id="outputs" aria-labelledby="outputs-title">
+          <h2 id="outputs-title">What each run writes</h2>
+          <p>Open the HTML report first. The CSV and JSON files let you trace a result back to the cases and forecasts behind it.</p>
+          <div class="code-table-wrapper">
+            <table class="code-table">
+              <thead><tr><th scope="col">File</th><th scope="col">What to look for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>report.html</code>, <code>audit.json</code></th><td>A readable summary and its structured data, including fit status, errors and comparisons.</td></tr>
+                <tr><th scope="row"><code>cases.csv</code>, <code>cohort_summary.csv</code></th><td>Timing and exclusion evidence per case, and counts and outcome proportions for each calibration sample.</td></tr>
+                <tr><th scope="row"><code>metrics.csv</code>, <code>predictions.csv</code></th><td>Probability errors, ranking scores and the forecasts for test cases with known outcomes.</td></tr>
+                <tr><th scope="row"><code>partial_brier_bounds.csv</code>, <code>bound_predictions.csv</code>, <code>bound_contributions.csv</code></th><td>How the comparison could change across possible outcomes for unresolved test cases.</td></tr>
+                <tr><th scope="row"><code>manifest.json</code>, <code>inputs/</code></th><td>Copies of the input files and checksums for verifying the run. Keep the input copies in mind when sharing a report directory.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="code-section" id="checks" aria-labelledby="checks-title">
+          <h2 id="checks-title">Run the checks</h2>
+          <p>Use the focused tests when changing the audit. They cover receipt time, missing outcomes and differences between calibration samples. Run the full suite for changes that reach across the study.</p>
+          <div class="command-card">
+            <div class="command-header">
+              <h4>Audit and distribution checks</h4>
+              <button class="copy-button" type="button" data-copy="test-commands">Copy commands</button>
+            </div>
+            <pre tabindex="0" aria-label="Audit and distribution test commands"><code id="test-commands">.venv/bin/python -m pytest -q tests/test_portable_audit.py \
+  tests/test_availability_clock.py tests/test_partial_brier_bounds.py
+.venv/bin/python scripts/verify_distribution.py</code></pre>
+          </div>
+          <p>Use <code>.venv/bin/python -m pytest -q</code> to run the full suite. Tests that need provider archives can skip when the original data is absent. The distribution verifier checks file integrity. The audit verifier checks that outputs can be rebuilt from the saved inputs and the recorded source version.</p>
+        </section>
+        <p class="visually-hidden" id="guide-copy-feedback" data-copy-status role="status"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>IncidentLens</strong><p>Research by Sachin Gupta</p></div>
+      <div class="footer-links">
+        <a href="index.html#top">Study overview</a>
+        <a href="https://github.com/sachinkg12/incidentlens/tree/f38782fd993ad32feeb575c5b47b803f00502a2a">Paper code version <code>f38782f</code></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
